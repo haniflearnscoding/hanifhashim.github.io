@@ -2026,3 +2026,45 @@ video.demo-video {
 .tech-stack.tech-stack--spaced {
     margin-top: 1.25rem;
 }
+
+/* AI Branding: brand -> violet swatches */
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+.swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.swatch strong {
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.swatch-bar {
+    display: block;
+    width: 48px;
+    height: 160px;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(180deg, var(--brand) 0%, #7C3AED 100%);
+}
+
+@media (max-width: 768px) {
+    .swatch-grid {
+        grid-template-columns: repeat(4, 1fr);
+        row-gap: 1.5rem;
+    }
+
+    .swatch-bar {
+        width: 36px;
+        height: 110px;
+    }
+}
