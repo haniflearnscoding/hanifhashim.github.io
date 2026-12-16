@@ -2068,3 +2068,10 @@ video.demo-video {
         height: 110px;
     }
 }
+
+/* Phone recordings: the phone outline is the only frame */
+.craft-item video.craft-video--bare {
+    border: 0;
+    border-radius: 15.5% / 7.4%;
+    max-width: 260px;
+}
