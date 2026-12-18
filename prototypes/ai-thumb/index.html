@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI branding thumbnail prototype</title>
+<style>
+  :root { --neu: #F7F6F3; --vio: #EFEAFD; }
+  html, body { margin: 0; height: 100%; background: #e9e7e2; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  #fit { position: relative; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--vio); }
+  .abs { position: absolute; left: 0; top: 0; }
+
+  /* phones: 480 x 1004 native, same outline as the sparkle/shimmer clips */
+  .phone-wrap { width: 480px; height: 1004px; transform-origin: 50% 50%; }
+  .phone-body { position: absolute; inset: 0; border: 3px solid #141414; border-radius: 74px; overflow: hidden; background: #F5FBFF; box-sizing: border-box; }
+  .phone-body img { position: absolute; left: 0; width: 474px; top: -481px; }
+  video.phone-vid { width: 480px; height: 1004px; border-radius: 74px; display: block; background: #fff; }
+
+  /* Home Helper card, native 3x pixels (1133 x 557) */
+  .card { width: 1133px; height: 557px; transform-origin: 50% 50%; }
+  .card-surface { position: absolute; inset: 0; border-radius: 12px; background: #fff url(card.jpg) 0 0 / 100% 100%;
+                  box-shadow: 0 30px 80px rgba(25, 30, 50, .16); }
+
+  /* AI-personalized tag (430 x 85 native) */
+  .tag { position: absolute; height: 85px; width: 430px; border-radius: 42.5px; overflow: hidden;
+         background: linear-gradient(90deg, #1366D9, #8235F2); box-shadow: 0 10px 28px rgba(102, 64, 230, .28); }
+  .tag .star { position: absolute; left: 33px; top: 20px; width: 48px; height: 45px; transform-origin: 50% 50%; }
+  .tag .txt { position: absolute; left: 98px; top: 24px; width: 304px; height: 41px; }
+  .hero { width: 85px; transform-origin: 50% 50%; }
+  .hero .txt { display: none; }
+
+  #hud { position: fixed; left: 12px; bottom: 10px; font: 12px/1 ui-monospace, monospace; color: #888; }
+</style>
+</head>
+<body>
+<div id="fit">
+  <div id="stage">
+    <!-- side phones with the real animations -->
+    <div class="abs phone-wrap" id="pB"><video class="phone-vid" id="vB" src="../../images/ai-branding/sparkle.mp4" muted playsinline loop preload="auto"></video></div>
+    <div class="abs phone-wrap" id="pC"><video class="phone-vid" id="vC" src="../../images/ai-branding/shimmer.mp4" muted playsinline loop preload="auto"></video></div>
+
+    <!-- home phone + Home Helper card, inside a camera so we can push in -->
+    <div class="abs" id="cam" style="width:1920px;height:1080px;transform-origin:960px 540px;">
+    <div class="abs phone-wrap" id="pA">
+      <div class="phone-body" id="pAbody"><img src="home-screen.jpg" alt=""></div>
+      <div class="abs card" id="card">
+        <div class="card-surface" id="surface"></div>
+        <div class="tag" id="tag" style="left:649px; top:83px;">
+          <img class="star" src="star.png" alt="">
+          <img class="txt" src="tagtext.png" alt="">
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- the star on its own (hand-off copy of the collapsed tag) -->
+    <div class="abs tag hero" id="hero"><img class="star" src="star.png" alt=""></div>
+  </div>
+</div>
+<div id="hud"></div>
+
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const W = 1920, H = 1080, NEU = '#F7F6F3', VIO = '#EFEAFD';
+  const RECORD = new URLSearchParams(location.search).has('record');
+  const $ = (id) => document.getElementById(id);
+  const cam = $('cam'), fit = $('fit'), stage = $('stage'), pA = $('pA'), pB = $('pB'), pC = $('pC'),
+        body = $('pAbody'), card = $('card'), surface = $('surface'), tag = $('tag'),
+        tagStar = tag.querySelector('.star'), tagTxt = tag.querySelector('.txt'),
+        hero = $('hero'), heroStar = hero.querySelector('.star'), vB = $('vB'), vC = $('vC');
+
+  function resize() {
+    const s = RECORD ? 1 : Math.min(innerWidth / W, innerHeight / H);
+    fit.style.transform = `scale(${s})`;
+    fit.style.marginLeft = fit.style.marginTop = '0';
+    document.body.style.width = innerWidth + 'px';
+    fit.style.width = W + 'px'; fit.style.height = H + 'px';
+    fit.parentElement.style.display = 'grid';
+    fit.style.position = 'absolute';
+    fit.style.left = ((innerWidth - W * s) / 2) + 'px';
+    fit.style.top = ((innerHeight - H * s) / 2) + 'px';
+  }
+  addEventListener('resize', resize); resize();
+
+  // --- layout -------------------------------------------------------------
+  const PHONE_HERO = 0.95, PHONE_LINE = 0.85, SLOT = 0.66, ZOOM = 2.3;
+  const CARD_IN_PHONE = 474 / 870;            // card pixels -> phone pixels
+  const centre = (x, y) => ({ x: x - 240, y: y - 502 });   // phone-wrap top-left for a centre point
+  gsap.set([pA, pB, pC], { transformOrigin: '50% 50%' });
+  gsap.set(pA, { ...centre(960, 540), scale: PHONE_HERO });
+  gsap.set(pB, { ...centre(2350, 540), scale: PHONE_LINE, opacity: 0 });
+  gsap.set(pC, { ...centre(2350, 540), scale: PHONE_LINE, opacity: 0 });
+  // card centred on its slot in the home screen (phone coords 237, 680)
+  gsap.set(card, { x: 3 + 237 - 1133 / 2, y: 3 + 680 - 557 / 2, scale: CARD_IN_PHONE });
+
+  // collapsed tag = circle around the star
+  const COLLAPSED = { width: 85 }, STAR_SHIFT = -14.5;
+  gsap.set(tag, COLLAPSED); gsap.set(tagStar, { x: STAR_SHIFT }); gsap.set(tagTxt, { opacity: 0 });
+  gsap.set(tag, { opacity: 0 }); gsap.set(surface, { opacity: 0, scale: 0.94 }); gsap.set(body, { opacity: 0, scale: 0.94 });
+  gsap.set(heroStar, { x: STAR_SHIFT });
+
+  // measure (camera at identity), then work out the zoomed-in camera that centres the card
+  const sr = stage.getBoundingClientRect(), k = sr.width / W;
+  const ctr = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left - sr.left + r.width / 2) / k, y: (r.top - sr.top + r.height / 2) / k, w: r.width / k }; };
+  const tc = ctr(tag), cc = ctr(card);
+  const CAM_IN = { scale: ZOOM, x: -(cc.x - 960) * ZOOM, y: -(cc.y - 540) * ZOOM };
+  const CAM_OUT = { scale: 1, x: 0, y: 0 };
+  const hand = { cx: 960 + (tc.x - 960) * ZOOM + CAM_IN.x, cy: 540 + (tc.y - 540) * ZOOM + CAM_IN.y, s: tc.w * ZOOM / 85 };
+  gsap.set(cam, CAM_IN);
+  const HERO_SCALE = 2.0;
+  gsap.set(hero, { x: 960 - 42.5, y: 540 - 42.5, scale: HERO_SCALE, opacity: 1 });
+  const toHand = { x: hand.cx - 42.5, y: hand.cy - 42.5, scale: hand.s };
+  const toCentre = { x: 960 - 42.5, y: 540 - 42.5, scale: HERO_SCALE };
+
+  // --- timeline -------------------------------------------------------------
+  const tl = gsap.timeline({ repeat: RECORD ? 0 : -1, paused: RECORD, defaults: { ease: 'power2.inOut' } });
+  const twinkle = (t) => tl
+    .to(heroStar, { scale: 1.25, rotation: -10, duration: 0.3, ease: 'power2.out' }, t)
+    .to(heroStar, { scale: 1, rotation: 0, duration: 0.35 }, t + 0.3)
+    .to(heroStar, { scale: 1.18, duration: 0.25, ease: 'power2.out' }, t + 0.65)
+    .to(heroStar, { scale: 1, duration: 0.3 }, t + 0.9);
+
+  // 1. the mark
+  twinkle(0.05);
+  // 2. star -> AI-personalized tag -> card, up close
+  tl.to(hero, { ...toHand, duration: 0.6 }, 1.25)
+    .to(stage, { backgroundColor: NEU, duration: 0.6 }, 1.3)
+    .set(hero, { opacity: 0 }, 1.85).set(tag, { opacity: 1 }, 1.85)
+    .to(tag, { width: 430, duration: 0.5 }, 1.88)
+    .to(tagStar, { x: 0, duration: 0.5 }, 1.88)
+    .to(tagTxt, { opacity: 1, duration: 0.25, ease: 'none' }, 2.1)
+    .to(surface, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 2.0)
+  // 3. camera pulls back to reveal the phone; card drops into its slot
+    .to(cam, { ...CAM_OUT, duration: 1.1, ease: 'expo.inOut' }, 2.75)
+    .to(body, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, 2.95)
+    .to(card, { scale: CARD_IN_PHONE * SLOT, duration: 0.6 }, 3.7)
+    .to(pA, { scale: PHONE_HERO * 1.03, duration: 1.0, ease: 'sine.inOut' }, 3.8)
+  // 4. line-up: the same AI identity across products
+    .to(pA, { ...centre(490, 540), scale: PHONE_LINE, duration: 0.95, ease: 'expo.inOut' }, 4.75)
+    .to(pB, { ...centre(960, 540), opacity: 1, duration: 1.0, ease: 'expo.out' }, 5.0)
+    .to(pC, { ...centre(1430, 540), opacity: 1, duration: 1.0, ease: 'expo.out' }, 5.2)
+    .to([pA, pB, pC], { y: '-=10', duration: 1.5, ease: 'sine.inOut', stagger: 0.08 }, 6.0)
+  // 5. back to the hero phone, card lifts out, camera pushes in, collapse to the star
+    .to(pC, { x: 2450 - 240, opacity: 0, duration: 0.8, ease: 'expo.in' }, 7.5)
+    .to(pB, { x: 2450 - 240, opacity: 0, duration: 0.8, ease: 'expo.in' }, 7.6)
+    .to(pA, { ...centre(960, 540), scale: PHONE_HERO, duration: 0.9, ease: 'expo.inOut' }, 7.75)
+    .to(card, { scale: CARD_IN_PHONE, duration: 0.55, ease: 'back.out(1.4)' }, 8.5)
+    .to(body, { opacity: 0, scale: 0.94, duration: 0.5 }, 8.85)
+    .to(cam, { ...CAM_IN, duration: 1.0, ease: 'expo.inOut' }, 8.85)
+    .to(tagTxt, { opacity: 0, duration: 0.12, ease: 'none' }, 9.75)
+    .to(tag, { width: 85, duration: 0.42 }, 9.8)
+    .to(tagStar, { x: STAR_SHIFT, duration: 0.42 }, 9.8)
+    .to(surface, { opacity: 0, scale: 0.94, duration: 0.4 }, 9.85)
+    .set(tag, { opacity: 0 }, 10.25).set(hero, { opacity: 1 }, 10.25)
+    .to(hero, { ...toCentre, duration: 0.6 }, 10.25)
+    .to(stage, { backgroundColor: VIO, duration: 0.6 }, 10.3);
+  // 6. the mark again (end matches the start)
+  twinkle(10.9);
+  tl.to({}, { duration: 0.05 }, 11.95);   // pad to 12.0s
+
+  const VB_IN = 5.1, VC_IN = 5.3;
+  if (!RECORD) {
+    tl.call(() => { vB.currentTime = 0; vB.play(); }, null, VB_IN)
+      .call(() => { vC.currentTime = 0; vC.play(); }, null, VC_IN)
+      .call(() => { vB.pause(); vC.pause(); vB.currentTime = 0; vC.currentTime = 0; }, null, 0.01);
+    const hud = $('hud');
+    gsap.ticker.add(() => hud.textContent = tl.time().toFixed(2) + 's · space = pause · R = restart');
+    addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { tl.paused(!tl.paused()); [vB, vC].forEach(v => tl.paused() ? v.pause() : (tl.time() > VB_IN && v.play())); }
+      if (e.key === 'r' || e.key === 'R') tl.restart();
+    });
+  }
+
+  // deterministic frame rendering for recording
+  const seekVid = (v, t) => new Promise((res) => {
+    const target = Math.max(0, t) % v.duration;
+    if (Math.abs(v.currentTime - target) < 1e-3) return res();
+    v.addEventListener('seeked', res, { once: true }); v.currentTime = target;
+  });
+  window.DURATION = 12.0;
+  window.renderAt = async (t) => {
+    tl.seek(t, true);
+    await Promise.all([seekVid(vB, t - VB_IN), seekVid(vC, t - VC_IN)]);
+  };
+  window.ready = Promise.all([vB, vC].map(v => v.readyState >= 2 ? 0 : new Promise(r => v.addEventListener('loadeddata', r, { once: true }))));
+})();
+</script>
+</body>
+</html>
