@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovathon thumbnail prototype</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9e7e2; overflow: hidden; }
+  #fit { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: #FAF0E6; }
+  .abs { position: absolute; left: 0; top: 0; }
+  .tile { width: 300px; height: 300px; border-radius: 70px; background: #fff; box-shadow: 0 15px 50px rgba(64, 38, 13, .10); display: grid; place-items: center; }
+  .chip { background: #fff; border-radius: 30px; box-shadow: 0 15px 50px rgba(64, 38, 13, .10); padding: 24px 28px; }
+  .chip img { display: block; }
+  /* phone screen window: native 750 x 1638 screen, shown from y 88 (below the status bar) at 0.58 */
+  #win { width: 435px; height: 899px; border-radius: 44px; overflow: hidden; background: #fff;
+         box-shadow: 0 30px 90px rgba(30, 40, 80, .18), 0 0 0 1px rgba(0, 0, 0, .04); }
+  #scr { position: absolute; left: 0; top: 0; width: 750px; height: 1638px; transform-origin: 0 0; transform: scale(.58) translateY(-88px); }
+  #scr > img, #scr > div { position: absolute; }
+  #dim { left: 0; top: 0; width: 750px; height: 1638px; background: #000; opacity: 0; }
+  #sheet { left: 3px; top: 386px; width: 744px; height: 1250px; }
+  #sheet img { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <!-- beat 1-2: Wealthsimple ··· belairdirect, details passing across -->
+  <div class="abs tile" id="wT"><img src="w.png" width="240" height="188" alt=""></div>
+  <div class="abs tile" id="kT"><img src="knightsm.png" width="182" height="239" alt=""></div>
+  <img class="abs" id="dots" src="dots_a.png" width="130" height="62" alt="">
+  <div class="abs chip" id="c0"><img src="f_name.png" width="690" height="139" alt=""></div>
+  <div class="abs chip" id="c1"><img src="f_email.png" width="690" height="136" alt=""></div>
+  <div class="abs chip" id="c2"><img src="f_price.png" width="336" height="141" alt=""></div>
+  <div class="abs chip" id="c3"><img src="f_loan.png" width="690" height="174" alt=""></div>
+
+  <!-- beat 3+: the real screens -->
+  <div class="abs" id="win">
+    <div id="scr">
+      <img id="offer" src="offer.jpg" alt="">
+      <img id="offerBtn" src="offer_btn.png" style="left:384px; top:1139px;" alt="">
+      <img class="load" src="load_0.jpg" alt=""><img class="load" src="load_1.jpg" alt=""><img class="load" src="load_2.jpg" alt="">
+      <img class="load" src="load_3.jpg" alt=""><img class="load" src="load_4.jpg" alt=""><img class="load" src="load_5.jpg" alt="">
+      <img class="load" src="load_6.jpg" alt="">
+      <img id="quote" src="quote.jpg" alt="">
+      <div id="dim"></div>
+      <div id="sheet">
+        <img id="sA" src="sheet_A.png" alt=""><img id="sB" src="sheet_B.png" alt=""><img id="sC" src="sheet_C.png" alt="">
+        <img id="sBtn" src="sheet_btn.png" style="left:45px; top:1059px;" alt="">
+      </div>
+    </div>
+  </div>
+</div></div>
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const W = 1920, H = 1080, CREAM = '#FAF0E6', BLUE = '#E9EFFA';
+  const RECORD = new URLSearchParams(location.search).has('record');
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const fit = $('#fit'), stage = $('#stage');
+  function resize() {
+    const s = RECORD ? 1 : Math.min(innerWidth / W, innerHeight / H);
+    fit.style.transform = `scale(${s})`;
+    fit.style.left = (innerWidth - W * s) / 2 + 'px'; fit.style.top = (innerHeight - H * s) / 2 + 'px';
+  }
+  addEventListener('resize', resize); resize();
+
+  // place an element by its centre
+  const at = (el, cx, cy) => gsap.set(el, { x: cx - el.offsetWidth / 2, y: cy - el.offsetHeight / 2, transformOrigin: '50% 50%' });
+  const wT = $('#wT'), kT = $('#kT'), dots = $('#dots');
+  at(wT, 420, 540); at(kT, 1500, 540); at(dots, 960, 540);
+  const chips = ['#c0', '#c1', '#c2', '#c3'].map($), dy = [-70, 50, -50, 60];
+  chips.forEach((c, i) => at(c, 960, 540 + dy[i]));
+  const win = $('#win'); at(win, 960, 540);
+  const loads = $$('.load'), sA = $('#sA'), sB = $('#sB'), sC = $('#sC');
+
+  // initial states
+  gsap.set([wT, kT, dots], { opacity: 0 }); gsap.set([wT, kT], { scale: 0.5 });
+  gsap.set(chips, { opacity: 0 });
+  gsap.set(win, { opacity: 0, y: '+=140' });
+  gsap.set([...loads, $('#quote'), sB, sC], { opacity: 0 });
+  gsap.set($('#sheet'), { y: 1260 });
+  gsap.set('#sBtn', { opacity: 0 });   // the button only enables once both consents are on
+
+  const tl = gsap.timeline({ repeat: RECORD ? 0 : -1, paused: RECORD });
+  const spring = 'back.out(1.7)';
+
+  // 1. connect
+  tl.to(wT, { opacity: 1, duration: 0.25, ease: 'power2.out' }, 0)
+    .to(wT, { scale: 1, duration: 0.6, ease: spring }, 0)
+    .to(kT, { opacity: 1, duration: 0.25, ease: 'power2.out' }, 0.12)
+    .to(kT, { scale: 1, duration: 0.6, ease: spring }, 0.12);
+  for (let t = 0.5; t < 3.0; t += 0.5) tl.to(dots, { opacity: 1, duration: 0.25, ease: 'sine.inOut' }, t).to(dots, { opacity: 0.35, duration: 0.25, ease: 'sine.inOut' }, t + 0.25);
+
+  // 2. exchange: details fly from Wealthsimple to belairdirect
+  const starts = [0.9, 1.22, 1.54, 1.86];
+  chips.forEach((c, i) => {
+    const s = starts[i];
+    tl.fromTo(c, { x: '-=540', scale: 0.25 }, { x: '+=540', scale: 1, duration: 0.38, ease: 'power3.out', immediateRender: false }, s)
+      .to(c, { opacity: 1, duration: 0.12, ease: 'power2.out' }, s)
+      .to(c, { x: '+=540', scale: 0.2, duration: 0.37, ease: 'power3.in' }, s + 0.55)
+      .to(c, { opacity: 0, duration: 0.14, ease: 'power2.in' }, s + 0.78)
+      .set(c, { x: '-=540' }, s + 0.93)
+      .to(kT, { scale: 1.08, duration: 0.1, ease: 'power2.out' }, s + 0.82)
+      .to(kT, { scale: 1, duration: 0.18, ease: 'power2.out' }, s + 0.92);
+  });
+
+  // 3. hand-off to the real screen: the offer, then the consent sheet slides up
+  tl.to(stage, { backgroundColor: BLUE, duration: 0.5, ease: 'sine.inOut' }, 2.85)
+    .to([wT, kT, dots], { opacity: 0, scale: 0.8, duration: 0.35, ease: 'power2.in' }, 2.85)
+    .to(win, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 3.0)
+    .to(win, { y: '-=140', duration: 0.7, ease: 'expo.out' }, 3.0)
+    // tap "Get your price" on the belairdirect offer
+    .to('#offerBtn', { scale: 0.95, duration: 0.1, ease: 'power2.out' }, 3.85)
+    .to('#offerBtn', { scale: 1, duration: 0.2, ease: 'power2.out' }, 3.95)
+    // modal sheet slides up from the bottom
+    .to('#dim', { opacity: 0.54, duration: 0.35, ease: 'power2.out' }, 4.1)
+    .to('#sheet', { y: 0, duration: 0.6, ease: 'expo.out' }, 4.1)
+    // both consents, then the button enables and is tapped
+    .to(sB, { opacity: 1, duration: 0.08, ease: 'none' }, 4.95)
+    .to(sC, { opacity: 1, duration: 0.08, ease: 'none' }, 5.3)
+    .fromTo('#sBtn', { opacity: 0 }, { opacity: 1, duration: 0.08, ease: 'none', immediateRender: false }, 5.3)
+    .to('#sBtn', { scale: 0.96, duration: 0.1, ease: 'power2.out' }, 5.6)
+    .to('#sBtn', { scale: 1, duration: 0.2, ease: 'power2.out' }, 5.7)
+    // 4. fast price: sheet away, loader races, quote
+    .to('#sheet', { y: 1260, duration: 0.35, ease: 'power2.in' }, 5.9)
+    .to('#dim', { opacity: 0, duration: 0.3, ease: 'power2.in' }, 5.95)
+    .to(loads[0], { opacity: 1, duration: 0.15, ease: 'none' }, 6.1);
+  loads.forEach((l, i) => { if (i) tl.set(l, { opacity: 1 }, 6.25 + i * 0.1); });
+  tl.to('#quote', { opacity: 1, duration: 0.2, ease: 'none' }, 7.0)
+    .fromTo(win, { scale: 0.985 }, { scale: 1, duration: 0.45, ease: spring, immediateRender: false }, 7.0)
+    // 5. out, back to the start
+    .to(win, { opacity: 0, y: '+=40', duration: 0.4, ease: 'power2.in' }, 8.5)
+    .to(stage, { backgroundColor: CREAM, duration: 0.5, ease: 'sine.inOut' }, 8.6)
+    .to({}, { duration: 0.01 }, 9.09);
+
+  if (!RECORD) addEventListener('keydown', (e) => { if (e.code === 'Space') tl.paused(!tl.paused()); if (e.key === 'r' || e.key === 'R') tl.restart(); });
+  window.renderAt = (t) => { tl.seek(t, true); };
+  window.ready = Promise.all($$('img').map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))).then(() => true);
+})();
+</script>
+</body>
+</html>
