@@ -58,12 +58,14 @@
         .tm-list li + li { margin-top: 0.35rem; }
         .tm-list b { font-weight: 500; color: var(--text-primary); }
 
+        .tm-device { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: center; margin-top: 1.5rem; }
+        .tm-device .tm-frame { background: #000; }
         .credit-list { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 0.75rem; max-width: 70ch; }
         .credit-list li { color: var(--text-secondary); line-height: 1.6; }
         .credit-list b { color: var(--text-primary); font-weight: 500; }
 
         @media (max-width: 768px) {
-            .tm-grid--2, .tm-grid--3, .needs { grid-template-columns: 1fr; }
+            .tm-grid--2, .tm-grid--3, .needs, .tm-device { grid-template-columns: 1fr; }
             .tm-grid--3 figure { max-width: 360px; }
             .tm-table thead { display: none; }
             .tm-table caption { display: block; width: 100%; }
@@ -182,19 +184,38 @@
                 <section class="case-study-section" id="tactonom" aria-labelledby="tactonom-h">
                     <h2 class="section-label" id="tactonom-h">Tactonom</h2>
                     <p class="section-heading">The device we designed for.</p>
-                    <p class="section-content">The Tactonom Reader, made by Inventivio, is a flat metal plate with a camera above it. You lay a tactile sheet on the plate and explore it with your fingers. The camera follows your finger and the Reader describes out loud what you're touching. The sheet can be swell paper, embossed, 3D printed, or, in our case, engraved or stitched.</p>
-                    <p class="section-content">Maps for the Reader are made on ProBlind, Inventivio's online platform for tactile graphics. That shaped how we worked:</p>
+                    <div class="tm-device">
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/tactonom-reader.jpg" alt="The Tactonom Reader: a flat white plate with a row of buttons along the front edge and a camera on a tall arm at the back, looking down at a tactile graphic on the plate" loading="lazy" width="1192" height="961"></div>
+                            <figcaption class="image-caption">The Tactonom Reader. Photo: Inventivio.</figcaption>
+                        </figure>
+                        <div>
+                            <p class="section-content">The Tactonom Reader, made by Inventivio, turns a raised-line graphic into one that talks. You clip a tactile sheet onto its flat plate, and a camera on an arm above watches your hands.</p>
+                            <p class="section-content">When a sheet goes down, the camera finds its QR code and four corner markers, works out which graphic it is, and reads out the title. You explore with all ten fingers first. To hear about something, you point at it with one finger and press the big round button with your other hand.</p>
+                        </div>
+                    </div>
+                    <h3>Modes that matter for a map</h3>
+                    <ul class="tm-list">
+                        <li><b>Explore:</b> reads out each area as your finger reaches it, with no button press.</li>
+                        <li><b>Navigate:</b> you pick a place from a list, and the Reader guides your finger to it with clock directions and sounds that speed up as you get closer. For a floor plan, that's wayfinding on the sheet itself.</li>
+                        <li><b>Title or description:</b> a button switches between hearing just the name of an area and hearing its full description.</li>
+                        <li><b>Turned around:</b> the Reader also recognises a sheet turned 180°, which the manual notes is useful for floor plans.</li>
+                    </ul>
+
+                    <h3>Making a map for it in ProBlind</h3>
+                    <p class="section-content">Graphics for the Reader are made with ProBlind, a free online database of tactile graphics that the Reader loads them from. Their guide sets the workflow we followed:</p>
                     <ol class="tm-list">
-                        <li><b>Draw the map in ProBlind</b>, starting from its A3 template.</li>
-                        <li><b>Make the physical sheet</b> from that drawing, in whatever material we were testing.</li>
-                        <li><b>Add touch zones</b> in ProBlind, each with a title and a description to read out.</li>
-                        <li><b>Test it on the Reader</b> with our partner, then change the drawing and repeat.</li>
+                        <li><b>Download a template</b> from ProBlind. It already holds the graphic's QR code, ID and the four round markers.</li>
+                        <li><b>Draw in Inkscape, in black only.</b> Black is what swells into raised lines on swell paper. Lines must be at least 0.4 mm thick, and text set in Courier New 27 pt is converted to braille.</li>
+                        <li><b>Add touch zones:</b> invisible shapes of at least 10 mm², each with a title and a description for the Reader to speak. An introduction tells a blind reader what the graphic shows and where to start.</li>
+                        <li><b>Upload, print and test.</b> Then change the drawing and repeat.</li>
                     </ol>
-                    <figure class="case-study-image" style="margin: 1.75rem 0 1.5rem; max-width: 720px;">
-                        <div class="tm-frame"><img src="images/tactile-maps/map-initial.jpg" alt="The first Passage to Hall map on the ProBlind A3 template: the title in two styles at top left, a QR code at top right, and a round marker in each corner" loading="lazy" width="1400" height="990"></div>
-                        <figcaption class="image-caption">The ProBlind A3 template, with our first map on it. The title is at top left, the QR code at top right, and a round marker sits in each corner.</figcaption>
+                    <figure class="case-study-image" style="margin: 1.75rem 0 1rem; max-width: 720px;">
+                        <div class="tm-frame"><img src="images/tactile-maps/map-initial.jpg" alt="Our first Passage to Hall map on the ProBlind template: the title at top left in black and again in blue, a blue QR code at top right, a blue round marker in each corner, and the map drawn in black" loading="lazy" width="1400" height="990"></div>
+                        <figcaption class="image-caption">Our first map on the ProBlind template. The black title becomes braille. The blue parts (the QR code, the print title and the corner markers) are printed in colour so they stay flat; a swollen QR code can't be read.</figcaption>
                     </figure>
-                    <p class="section-content">Every sheet keeps the template's frame: a title in print and braille, a QR code that links the sheet to its audio version on ProBlind, and four corner markers the Reader uses to line the sheet up. That's why the same frame appears on the wood, the acrylic and the fabric. The A3 size also explains one piece of feedback: the standard sheet was too big for our partner to carry around.</p>
+                    <p class="section-content">The template explains a lot about the prototypes. It's why the same frame appears on the wood, acrylic and fabric. And because our sheet was A3, it explains one piece of feedback: the standard size was too big for our partner to carry around.</p>
+                    <p class="section-content" style="font-size: 0.9rem;">Sources: <a href="https://www.problind.org/wp-content/uploads/2022/08/Quick-guide-creating-a-tactile-graphic.pdf">ProBlind quick guide: creating a tactile graphic (PDF)</a>; <a href="https://downloads.sensotec.be/Manuals/Tactonom_Tactonom-Reader_manual-FR.pdf">Tactonom Reader Flex user manual, in French (PDF)</a>.</p>
                 </section>
 
                 <!-- ============ SITE RESEARCH ============ -->
