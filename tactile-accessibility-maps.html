@@ -56,6 +56,7 @@
 
         .tm-list { margin: 1rem 0 0 1.25rem; color: var(--text-secondary); line-height: 1.75; max-width: 70ch; }
         .tm-list li + li { margin-top: 0.35rem; }
+        .tm-list b { font-weight: 500; color: var(--text-primary); }
 
         .credit-list { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 0.75rem; max-width: 70ch; }
         .credit-list li { color: var(--text-secondary); line-height: 1.6; }
@@ -122,7 +123,7 @@
                         </div>
                         <div class="meta-item">
                             <dt class="meta-label">Tools</dt>
-                            <dd class="meta-value">Laser cutter, embroidery, ProBlind, Tactonom, JavaScript, Three.js</dd>
+                            <dd class="meta-value">Tactonom Reader, ProBlind, laser cutter, embroidery, JavaScript, Three.js</dd>
                         </div>
                     </dl>
                 </div>
@@ -130,6 +131,7 @@
                 <nav class="case-study-nav" aria-label="On this page">
                     <a href="#overview">Overview</a>
                     <a href="#needs">Needs</a>
+                    <a href="#tactonom">Tactonom</a>
                     <a href="#research">Site research</a>
                     <a href="#map">The map</a>
                     <a href="#materials">Materials</a>
@@ -144,7 +146,7 @@
                     <h2 class="section-label" id="overview-h">Overview</h2>
                     <p class="section-heading">A campus map you read with your hands.</p>
                     <p class="section-content">Concordia's ACSD connected our class with blind and low-vision students who wanted better ways to get around campus. Our team worked with one of them, a low-vision student who spends most of his time in the Hall building. We mapped the route he uses every day: from the metro, through the underground passage, into Hall.</p>
-                    <p class="section-content">We made the same map in four materials, tested each one with him, and changed the next version based on what he said. The maps also work with a Tactonom, a tablet that reads out a description of whatever part of the map you touch.</p>
+                    <p class="section-content">We made the same map in four materials, tested each one with him, and changed the next version based on what he said. Every map was built for the Tactonom Reader, which reads out what you touch.</p>
                     <ul class="credit-list" aria-label="Who did what">
                         <li><b>Catherine Zaloshnja:</b> the vector map, the wood and acrylic prototypes, the passage scans and the audio map.</li>
                         <li><b>Suchetha Thyamagundlam:</b> the embroidered fabric maps and texture tests.</li>
@@ -174,6 +176,25 @@
                             <p>He doesn't read braille and isn't used to tactile graphics, so the textures had to do the work.</p>
                         </li>
                     </ul>
+                </section>
+
+                <!-- ============ TACTONOM ============ -->
+                <section class="case-study-section" id="tactonom" aria-labelledby="tactonom-h">
+                    <h2 class="section-label" id="tactonom-h">Tactonom</h2>
+                    <p class="section-heading">The device we designed for.</p>
+                    <p class="section-content">The Tactonom Reader, made by Inventivio, is a flat metal plate with a camera above it. You lay a tactile sheet on the plate and explore it with your fingers. The camera follows your finger and the Reader describes out loud what you're touching. The sheet can be swell paper, embossed, 3D printed, or, in our case, engraved or stitched.</p>
+                    <p class="section-content">Maps for the Reader are made on ProBlind, Inventivio's online platform for tactile graphics. That shaped how we worked:</p>
+                    <ol class="tm-list">
+                        <li><b>Draw the map in ProBlind</b>, starting from its A3 template.</li>
+                        <li><b>Make the physical sheet</b> from that drawing, in whatever material we were testing.</li>
+                        <li><b>Add touch zones</b> in ProBlind, each with a title and a description to read out.</li>
+                        <li><b>Test it on the Reader</b> with our partner, then change the drawing and repeat.</li>
+                    </ol>
+                    <figure class="case-study-image" style="margin: 1.75rem 0 1.5rem; max-width: 720px;">
+                        <div class="tm-frame"><img src="images/tactile-maps/map-initial.jpg" alt="The first Passage to Hall map on the ProBlind A3 template: the title in two styles at top left, a QR code at top right, and a round marker in each corner" loading="lazy" width="1400" height="990"></div>
+                        <figcaption class="image-caption">The ProBlind A3 template, with our first map on it. The title is at top left, the QR code at top right, and a round marker sits in each corner.</figcaption>
+                    </figure>
+                    <p class="section-content">Every sheet keeps the template's frame: a title in print and braille, a QR code that links the sheet to its audio version on ProBlind, and four corner markers the Reader uses to line the sheet up. That's why the same frame appears on the wood, the acrylic and the fabric. The A3 size also explains one piece of feedback: the standard sheet was too big for our partner to carry around.</p>
                 </section>
 
                 <!-- ============ SITE RESEARCH ============ -->
@@ -216,7 +237,6 @@
                             <figcaption class="image-caption">Version 2: more detail and a bigger passage.</figcaption>
                         </figure>
                     </div>
-                    <p class="section-content" style="margin-top: 1.5rem;">Every version shares the same frame: a title in print and braille, a QR code that opens the audio version, and four round markers in the corners to line the sheet up on the Tactonom.</p>
                 </section>
 
                 <!-- ============ MATERIALS ============ -->
@@ -276,7 +296,7 @@
                 <section class="case-study-section" id="audio" aria-labelledby="audio-h">
                     <h2 class="section-label" id="audio-h">Audio</h2>
                     <p class="section-heading">The map also talks.</p>
-                    <p class="section-content">Our partner doesn't read braille, so text on the map can't carry the details. Catherine set up the map on ProBlind, where each area is a touch zone with a title and a description. On a Tactonom, touching an area reads it out loud.</p>
+                    <p class="section-content">Our partner doesn't read braille, so text on the map can't carry the details. Catherine set up the touch zones in ProBlind. Each coloured area below has a title and a description, and the Reader reads one out when you touch that area.</p>
                     <figure class="case-study-image" style="margin-top: 1.75rem;">
                         <div class="tm-frame"><img src="images/tactile-maps/problind.jpg" alt="The ProBlind editor showing the Passage to Hall map with coloured touch zones over rooms and the passage, set to play the title and description" loading="lazy" width="1280" height="720"></div>
                         <figcaption class="image-caption">The audio map in ProBlind. Each coloured area is a touch zone.</figcaption>
