@@ -28,6 +28,11 @@
         .flow-branches .journey-steps li:first-child { font-weight: 500; }
         .journey-steps li.flow-away { background-color: #fdecea; color: #9b2c1f; }
 
+        .layer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; margin-top: 2rem; }
+        .layer-grid figure { margin: 0; }
+        .layer-grid figcaption { font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.4rem; }
+        .layer-grid figcaption b { font-weight: 500; color: var(--text-primary); margin-right: 0.25rem; }
+
         /* Blend table */
         .blend-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.88rem; }
         .blend-table th { text-align: left; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-light); padding: 0 0.75rem 0.6rem 0; }
@@ -50,6 +55,7 @@
 
         @media (max-width: 768px) {
             .frame-grid { grid-template-columns: 1fr; }
+            .layer-grid { grid-template-columns: 1fr 1fr; }
             .flow-branches { margin-left: 0.5rem; }
             .blend-table { font-size: 0.8rem; }
             .blend-table code { white-space: normal; word-break: break-word; }
@@ -265,22 +271,27 @@
                 <section class="case-study-section" id="layers">
                     <h2 class="section-label">Layers</h2>
                     <p class="section-heading">From flat frames to moving scenes.</p>
-                    <p class="section-content">The XD frames were flat images. For the truck to drive in or the character to appear at the window, those had to be separate pieces. So Anna exported the key scenes as layers, each at full frame size, so they stack in place without any positioning.</p>
-                    <figure class="case-study-image case-study-image--full">
-                        <img src="images/neighbourhood-protocol/layers.jpg" alt="Scene 1 split into four layers: the hand-drawn frame, the houses, the character at the window, and the truck" loading="lazy">
-                        <figcaption class="image-caption">Scene 1 as four layers: frame, houses, character, truck.</figcaption>
-                    </figure>
+                    <p class="section-content">The XD frames were flat images. For things to move independently, like the agents arriving or the camera coming up, they had to be separate pieces. So Anna exported the scenes as layers, each at full frame size, so they stack in place without any positioning. Scene 2 shows it best: by the time you're filming, five layers are on screen.</p>
+
+                    <div class="layer-grid">
+                        <figure><div class="np-frame"><img src="images/neighbourhood-protocol/layer-1-background.jpg" alt="Layer 1: the empty bus stop, drawn on white" loading="lazy"></div><figcaption><b>1</b> Bus stop · on white</figcaption></figure>
+                        <figure><div class="np-frame"><img src="images/neighbourhood-protocol/layer-2-student.jpg" alt="Layer 2: the shocked student on a transparent background" loading="lazy"></div><figcaption><b>2</b> Student · transparent</figcaption></figure>
+                        <figure><div class="np-frame"><img src="images/neighbourhood-protocol/layer-3-agents.jpg" alt="Layer 3: the two agents in red holding the girl, on a transparent background" loading="lazy"></div><figcaption><b>3</b> Agents · transparent</figcaption></figure>
+                        <figure><div class="np-frame"><img src="images/neighbourhood-protocol/layer-4-vignette.jpg" alt="Layer 4: a grey camera vignette at half opacity" loading="lazy"></div><figcaption><b>4</b> Vignette · 50% opacity</figcaption></figure>
+                        <figure><div class="np-frame"><img src="images/neighbourhood-protocol/layer-5-viewfinder.jpg" alt="Layer 5: the camera viewfinder drawn on white" loading="lazy"></div><figcaption><b>5</b> Viewfinder · on white</figcaption></figure>
+                    </div>
+                    <p class="image-caption">The checkerboard shows transparency. The student and agents were exported transparent; the bus stop and viewfinder were drawn on white.</p>
                 </section>
 
                 <!-- ============ BLENDING ============ -->
                 <section class="case-study-section" id="blending">
                     <h2 class="section-label">Blending Modes</h2>
                     <p class="section-heading">The same idea as Photoshop's layer panel.</p>
-                    <p class="section-content">Some layers came with transparent backgrounds. Others were line art on white, which would cover everything underneath. In Photoshop you'd fix that by setting the layer to Multiply. CSS has the same tool: <code>mix-blend-mode</code>. Multiply darkens by multiplying colours together, so white (1 × anything) disappears and black ink stays.</p>
+                    <p class="section-content">A layer drawn on white covers everything underneath it. In Photoshop you'd fix that by setting the layer to Multiply. CSS has the same tool: <code>mix-blend-mode</code>. Multiply darkens by multiplying colours together, so white (1 × anything) disappears and black ink stays.</p>
 
                     <div class="craft-pair" style="margin-top: 2rem;">
-                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/blend-normal.jpg" alt="With normal blending, the character layer's white background hides the houses" loading="lazy"></div><figcaption class="image-caption">Normal: the character's white background hides the whole street.</figcaption></figure>
-                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/blend-multiply.jpg" alt="With multiply blending, the character sits in the window and the houses show through" loading="lazy"></div><figcaption class="image-caption">Multiply: the white drops out, and the character sits in the window.</figcaption></figure>
+                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/s2-blend-normal.jpg" alt="With normal blending, the viewfinder's white background hides the agents" loading="lazy"></div><figcaption class="image-caption">Normal: the viewfinder's white background hides what you're filming.</figcaption></figure>
+                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/s2-blend-multiply.jpg" alt="With multiply blending, the viewfinder lines sit over the agents and the scene shows through" loading="lazy"></div><figcaption class="image-caption">Multiply: the white drops out, and only the viewfinder's lines stay.</figcaption></figure>
                     </div>
 
                     <p class="section-content" style="margin-top: 2rem;">Each kind of layer got the setting a Photoshop user would reach for:</p>
@@ -289,13 +300,13 @@
                             <tr><th>Photoshop</th><th>CSS</th><th>Used for</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Multiply</td><td><code>mix-blend-mode: multiply</code></td><td>Line art on white: the character at the window and the camera viewfinder</td></tr>
-                            <tr><td>Normal</td><td><code>mix-blend-mode: normal</code></td><td>Layers already exported with transparency: the agents and the Scene 3 character</td></tr>
+                            <tr><td>Multiply</td><td><code>mix-blend-mode: multiply</code></td><td>Line art on white: the camera viewfinder, and the character at the window in Scene 1</td></tr>
+                            <tr><td>Normal</td><td><code>mix-blend-mode: normal</code></td><td>Layers already exported with transparency: the student, the agents and the Scene 3 character</td></tr>
                             <tr><td>Layer opacity 50%</td><td><code>opacity: 0.5</code></td><td>The grey vignette around the camera, so the scene shows through</td></tr>
                             <tr><td>Brightness adjustment</td><td><code>filter: brightness(0.2)</code></td><td>Dimming the scene behind each outcome card</td></tr>
                         </tbody>
                     </table>
-                    <p class="section-content" style="margin-top: 1.5rem;">One layer couldn't use the trick. The truck's body is white, so on Multiply the houses behind it would show straight through as it drove in. It needed a transparent export instead: solid white inside the truck, nothing around it.</p>
+                    <p class="section-content" style="margin-top: 1.5rem;">One layer couldn't use the trick. The Scene 1 truck's body is white, so on Multiply the houses behind it would show straight through as it drove in. It needed a transparent export instead: solid white inside the truck, nothing around it.</p>
                 </section>
 
                 <!-- ============ BUILD ============ -->
