@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Variation Editor - Hanif Hashim</title>
+    <link rel="icon" type="image/png" href="favicon-frame-0.png">
+    <script src="favicon-animation.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* DRAFT: page-only styles. Move into styles.css once the layout is settled. */
+        .draft-note {
+            margin: 1.25rem 0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            background: #fff6d6;
+            border: 1px dashed #d9a400;
+            color: #6b5200;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .draft-note::before { content: "Draft · "; font-weight: 600; }
+
+        .version-strip {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(220px, 1fr);
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.75rem;
+            margin-top: 2.5rem;
+            scroll-snap-type: x mandatory;
+        }
+        .version-card { scroll-snap-align: start; }
+        .version-card figure {
+            margin: 0 0 0.75rem;
+            aspect-ratio: 3 / 4;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .version-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        .version-card .flow-step { display: block; font-size: 0.75rem; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.25rem; }
+        .version-card h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
+        .version-card p { font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); }
+
+        .finding {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+        .finding video { width: 100%; display: block; border-radius: 8px; }
+        .finding h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .finding blockquote {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1.3rem;
+            line-height: 1.35;
+            margin: 0.75rem 0;
+            color: var(--text-primary);
+        }
+        .finding blockquote small { font-family: Inter, sans-serif; font-size: 0.75rem; color: var(--text-light); }
+        .finding .form-data { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .embed-16x9 { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; margin-top: 2rem; }
+        .embed-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        .button-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--text-primary);
+            border-radius: 999px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .button-link:hover { background: var(--text-primary); color: var(--bg-primary); }
+
+        @media (max-width: 768px) {
+            .finding { grid-template-columns: 1fr; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <h1 class="site-name"><a href="index.html">Hanif Hashim</a></h1>
+
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-link">Work</a>
+                    <a href="fun.html" class="nav-link">Fun</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <article class="case-study">
+                <div class="case-study-hero" style="background-color: #F7F6F3;">
+                    <video autoplay loop muted playsinline poster="images/variation-game/hero-poster.jpg" aria-label="The coded Pong editor: balls are added, Randomize reshapes the paddles, and a clown sprite and paddle text are added">
+                        <source src="images/variation-game/hero.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="case-study-header">
+                    <p class="breadcrumb"><a href="index.html">Work</a> / Pong Variation Editor</p>
+                    <div class="case-study-title">
+                        <span class="status-badge">Capstone · 2026</span>
+                        <h1>Pong Variation Editor</h1>
+                        <p class="case-study-tagline">Prototyping an editor that lets anyone remix Pong, without writing code.</p>
+                        <p class="concept-note">A CART 470 capstone prototyping project at Concordia University, made for game designer Pippin Barr and his book <em>Playing the Variation Game</em>.</p>
+                    </div>
+
+                    <div class="case-study-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-value">Product Designer, UI/UX Designer, Web Developer</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Team</span>
+                            <span class="meta-value">Julia, Olivia, Nat, Nolan, Hanif</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Client</span>
+                            <span class="meta-value">Pippin Barr</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Timeline</span>
+                            <span class="meta-value">Fall 2026, 13 weeks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="case-study-nav" aria-label="Sections">
+                    <a href="#overview">Overview</a>
+                    <a href="#approach">Approach</a>
+                    <a href="#figma">Figma</a>
+                    <a href="#video">Video</a>
+                    <a href="#code">Code</a>
+                    <a href="#testing">Testing</a>
+                    <a href="#reflection">Reflection</a>
+                </nav>
+
+                <!-- ============ OVERVIEW ============ -->
+                <section class="case-study-section" id="overview">
+                    <h2 class="section-label">Overview</h2>
+                    <p class="section-heading">You learn game design by changing a game that already works.</p>
+                    <p class="section-content">Pippin Barr is writing a book, <em>Playing the Variation Game</em>, which proposes learning game design by making variations of simple games like Pong or Go Fish. He has made many of these himself, such as PONGS and SNAKISMS. He asked us to imagine "edutainment" software that lets someone with no technical experience do the same.</p>
+
+                    <div class="point-grid">
+                        <div class="point-card">
+                            <h3>Design problem</h3>
+                            <p>How can one interface let people both edit and play a simple game, with enough range that they reach genuinely different results in looks, mechanics, physics and sound?</p>
+                        </div>
+                        <div class="point-card">
+                            <h3>Expected outcome</h3>
+                            <p>Prototypes and design reflections, from non-interactive (video, mockups) to lightly interactive (Figma, slideshow).</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ APPROACH / USER FLOW ============ -->
+                <section class="case-study-section" id="approach">
+                    <h2 class="section-label">Approach</h2>
+                    <p class="section-heading">Prototyping was the subject, not only the method.</p>
+                    <p class="section-content">The course asks how prototyping improves the final design. So instead of rushing to one polished deliverable, we worked through several kinds of prototype. Each one answered a different question and changed the one after it.</p>
+
+                    <div class="diagram">
+                        <div class="journey">
+                            <p class="journey-label">How the prototype evolved</p>
+                            <ol class="journey-steps">
+                                <li>FigJam sketches</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Wireframes</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Figma prototype</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Video prototype</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li class="journey-break">Coded prototype, 6 versions</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>User testing</li>
+                            </ol>
+                        </div>
+                        <p class="image-caption">Fidelity rose with each step, and each step answered something the one before couldn't.</p>
+                    </div>
+
+                    <p class="section-content" style="margin-top: 2.5rem;">The user flow changed shape along the way. The wireframes planned a step-by-step editor. The coded prototype became a loop, where you play and edit on the same screen at once.</p>
+
+                    <div class="diagram">
+                        <div class="journey">
+                            <p class="journey-label">Planned · wireframes</p>
+                            <ol class="journey-steps">
+                                <li>Home</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Pick a game</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Base engine</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Add node (Aesthetics / Mechanics / Story)</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Modify &amp; link nodes</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Simulate</li>
+                            </ol>
+                        </div>
+                        <div class="journey journey--unified">
+                            <p class="journey-label">Built · coded prototype</p>
+                            <ol class="journey-steps">
+                                <li>Click to start</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Move a slider</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>See it change while you play</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Randomize, add sprites &amp; text</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Remap the controls</li>
+                                <li class="journey-arrow" aria-hidden="true">↺</li>
+                            </ol>
+                        </div>
+                        <p class="image-caption">Simulate stopped being a separate step. Every edit shows up in the running game straight away.</p>
+                    </div>
+                </section>
+
+                <!-- ============ FIGMA ============ -->
+                <section class="case-study-section" id="figma">
+                    <h2 class="section-label">Figma</h2>
+                    <p class="section-heading">Mapping the editor before building it.</p>
+                    <p class="section-content">We started in FigJam: the brief, roles, interview questions for Pippin, inspiration and first sketches. Drag and drop was one of the first mechanics we kept, for putting together blocks of functions.</p>
+
+                    <figure class="case-study-image case-study-image--full">
+                        <img src="images/variation-game/figjam-brainstorm.jpg" alt="FigJam board titled No Laughing Allowed, with sections for the brief, team, user feedback, inspiration, sketches and product" loading="lazy">
+                        <figcaption class="image-caption">The team's FigJam board: brief, roles, interview prep, inspiration and sketches.</figcaption>
+                    </figure>
+
+                    <p class="section-content">The interview with Pippin changed the direction. Our sketches had been based on levels of coding, like sliders and node graphs. He made it clear the tool was for people with no coding knowledge, who should be free to iterate on game design choices. From the team's sketches and user flow, I built low-fidelity wireframes for desktop and mobile.</p>
+
+                    <div class="craft-item">
+                        <img src="images/variation-game/wireframe-desktop.jpg" alt="Desktop wireframe: Make your own game variation, with Pick a game and Continue last project buttons and three steps" loading="lazy">
+                        <div>
+                            <h3>Wireframes</h3>
+                            <p class="section-content">Pick a game, add or change nodes, then simulate. Before making it interactive, I wanted to check one worry. Do sliders and nodes already ask for technical knowledge? Could some changes happen inside the gameplay instead?</p>
+                        </div>
+                    </div>
+
+
+                    <p class="section-content" style="margin-top: 3rem;">Julia and Olivia then explored the visual direction, built on our moodboards. The aim was to recreate the feeling of playing a game while making one, borrowing from Wii-, DS- and 2000s-era Nintendo so it would feel familiar and not overwhelming.</p>
+
+                    <div class="craft-pair" style="margin-top: 2rem;">
+                        <figure class="case-study-image"><img src="images/variation-game/visual-pitch-1.jpg" alt="Visual pitch 1: Pong inside an arcade cabinet with a node editor on the side" loading="lazy"></figure>
+                        <figure class="case-study-image"><img src="images/variation-game/visual-pitch-2.jpg" alt="Visual pitch 2: Pong inside a rounded metallic handheld frame with round buttons" loading="lazy"></figure>
+                    </div>
+                    <figure class="case-study-image">
+                        <img src="images/variation-game/visual-pitch-3.jpg" alt="Visual pitch 3: a bright purple, orange and green editor with tool windows and slider controls" loading="lazy">
+                        <figcaption class="image-caption">Three visual pitches by Julia &amp; Olivia: arcade cabinet, handheld console and a playful, colourful editor.</figcaption>
+                    </figure>
+
+                    <div class="callout">
+                        <h3>Research: what is a game "made of"?</h3>
+                        <p class="section-content">The team split up research into the units of game design and game construction. I took apart Scratch 3.0. In Scratch, a block's shape is its type: a true/false block can't fit a number slot, so there's no error message to read. That is a model for our node interface, where nodes that don't fit together shouldn't be able to connect.</p>
+                    </div>
+                    <figure class="case-study-image case-study-image--full" style="margin-top: 2rem;">
+                        <img src="images/variation-game/scratch-pong.jpg" alt="Section of the Scratch Units board: Pong assembled from Scratch units" loading="lazy">
+                        <figcaption class="image-caption">From my Scratch Units board: Pong rebuilt from Scratch's units, and what Scratch leaves out (velocity, collision, camera).</figcaption>
+                    </figure>
+                </section>
+
+                <!-- ============ VIDEO PROTOTYPE ============ -->
+                <section class="case-study-section" id="video">
+                    <h2 class="section-label">Video Prototype</h2>
+                    <p class="section-heading">Showing the experience before it existed.</p>
+                    <p class="section-content">Next we made a video prototype that played out the editing experience from start to finish, with no working software behind it.</p>
+                    <div class="embed-16x9">
+                        <iframe src="https://www.youtube-nocookie.com/embed/kcf4vYF23dc" title="Video prototype" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </section>
+
+                <!-- ============ CODED PROTOTYPE ============ -->
+                <section class="case-study-section" id="code">
+                    <h2 class="section-label">Coded Prototype</h2>
+                    <p class="section-heading">Code as sketches, not as a product.</p>
+                    <p class="section-content">After the midterm, Pippin pushed us to go deep into code. The Figma prototype did its job, but we needed a technical prototype to learn what could actually be varied. It didn't have to become a working product feature. We chose p5.js and started from a draft he showed us on a call.</p>
+                    <p class="section-content">The approach that worked best was treating each commit as a sketch: a small change, then feedback from Pippin on Discord, often more than once a week. The goal was 10–20 variables to play with, without worrying yet about usability.</p>
+
+                    <div class="version-strip" role="list">
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v1.jpg" alt="Version 1: a black Pong canvas reading Click to start, with five unlabelled sliders" loading="lazy"></figure>
+                            <span class="flow-step">V1 · Nov 8</span>
+                            <h3>Pippin's draft</h3>
+                            <p>Five unnamed sliders under a Pong canvas.</p>
+                        </div>
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v2.jpg" alt="Version 2: labelled sliders and an Add Ball button, with two balls in play" loading="lazy"></figure>
+                            <span class="flow-step">V2 · Nov 8</span>
+                            <h3>Labels &amp; fixes</h3>
+                            <p>Named sliders and an HTML Add Ball button. Click to start. Each ball keeps its own speed, and the scoreboard works.</p>
+                        </div>
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v3.jpg" alt="Version 3: a Randomize button added under Add Ball" loading="lazy"></figure>
+                            <span class="flow-step">V3 · Nov 12</span>
+                            <h3>Randomize</h3>
+                            <p>One button scrambles every setting, so you get a new variation without choosing anything.</p>
+                        </div>
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v4.jpg" alt="Version 4: a long list of new sliders including paddle width, bounce angle, gravity and wall bounciness" loading="lazy"></figure>
+                            <span class="flow-step">V4 · Nov 13</span>
+                            <h3>New sliders</h3>
+                            <p>Paddle width, speed, distance and bounce angle, speed-up per hit, gravity and wall bounciness.</p>
+                        </div>
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v5.jpg" alt="Version 5: clown sprites on the paddles and text labels ME, YOU and hi in the game" loading="lazy"></figure>
+                            <span class="flow-step">V5 · Nov 15</span>
+                            <h3>Sprites, colour &amp; text</h3>
+                            <p>Upload images for the paddles and ball, pick a background colour, add text, plus friction.</p>
+                        </div>
+                        <div class="version-card" role="listitem">
+                            <figure><img src="images/variation-game/code-v6.jpg" alt="Version 6: game on the left, controls packed into columns on the right, with a key-mapping panel" loading="lazy"></figure>
+                            <span class="flow-step">V6 · Nov 15</span>
+                            <h3>Controls mapper</h3>
+                            <p>Any key can drive any setting. The game sits on the left and the controls fit on the right without scrolling.</p>
+                        </div>
+                    </div>
+                    <p class="image-caption">Six versions in eight days, from Pippin's draft to 13 named sliders, sprites, text and remappable keys. Scroll sideways →</p>
+
+                    <div class="video-container">
+                        <video autoplay loop muted playsinline aria-label="Screen recording of an early version: sliders are dragged and new balls change size and speed">
+                            <source src="images/variation-game/code-v2-recording.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <p class="image-caption">An early build in motion: each new ball takes the slider values from the moment it spawns.</p>
+
+                    <p class="section-content" style="margin-top: 2.5rem;">I then brought the build into Figma so the designers on the team could keep exploring layouts without touching code. Nat's research guided those explorations.</p>
+
+                    <a class="button-link" href="https://haniflearnscoding.github.io/CART470Software/index.html" target="_blank" rel="noopener">Play the prototype ↗</a>
+                </section>
+
+                <!-- ============ USER TESTING ============ -->
+                <section class="case-study-section" id="testing">
+                    <h2 class="section-label">User Testing</h2>
+                    <p class="section-heading">Did it feel like play, and did people learn something?</p>
+                    <p class="section-content">I ran recorded sessions with two testers over video call, then had them fill in a short survey. They got a brief introduction to the prototype and were then left to explore. Clips are from one tester's session (P1), cropped to the screen. Quotes are labelled by tester.</p>
+
+                    <div class="finding">
+                        <video autoplay loop muted playsinline poster="images/variation-game/test-sprites-text-poster.jpg" aria-label="A tester uploads a banana-cat image as sprites and adds paddle text">
+                            <source src="images/variation-game/test-sprites-text.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <h3>01 · Sprites and text were the best moment</h3>
+                            <blockquote>"Oh, that's beautiful." <small>— P2</small></blockquote>
+                            <p class="form-data">2/2 picked sprites as their best moment. Both rated fun 5/5, and both felt they could make the game their own.</p>
+                        </div>
+                    </div>
+
+                    <div class="finding">
+                        <video autoplay loop muted playsinline poster="images/variation-game/test-no-pause-reset-poster.jpg" aria-label="A tester looks around the controls for a way to pause or restart">
+                            <source src="images/variation-game/test-no-pause-reset.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <h3>02 · No way to pause or reset</h3>
+                            <blockquote>"I still don't know how to pause the game." <small>— P2</small></blockquote>
+                            <p class="form-data">2/2 named pause or reset as the one thing they'd add. One expected Space to pause.</p>
+                        </div>
+                    </div>
+
+                    <div class="finding">
+                        <video autoplay loop muted playsinline poster="images/variation-game/test-new-ball-sliders-poster.jpg" aria-label="A tester drags the New ball size slider and the ball in play doesn't change">
+                            <source src="images/variation-game/test-new-ball-sliders.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <h3>03 · "New ball" read as "this ball"</h3>
+                            <blockquote>"Yeah, like ball size I think is bugged." <small>— P1</small></blockquote>
+                            <p class="form-data">The most confusing moment was "the word 'new'". The change this tester wanted most: "change current ball speed".</p>
+                        </div>
+                    </div>
+
+                    <div class="finding">
+                        <video autoplay loop muted playsinline poster="images/variation-game/test-unclear-sliders-poster.jpg" aria-label="A tester moves the gravity slider unsure what it will do">
+                            <source src="images/variation-game/test-unclear-sliders.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <h3>04 · You see the effect, but only after you try</h3>
+                            <blockquote>"I don't know what gravity does." <small>— P1</small></blockquote>
+                            <p class="form-data">"Understanding what you could change" scored lowest (3 and 4 out of 5). "Telling how your changes affected the game" scored higher (5 and 4 out of 5).</p>
+                        </div>
+                    </div>
+
+                    <div class="finding">
+                        <video autoplay loop muted playsinline poster="images/variation-game/test-not-pong-anymore-poster.jpg" aria-label="A tester pushes the settings so far the game no longer resembles Pong">
+                            <source src="images/variation-game/test-not-pong-anymore.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <h3>05 · Free to experiment, less clear what they learned</h3>
+                            <blockquote>"But then at this point, it's not Pong anymore." <small>— P1</small></blockquote>
+                            <p class="form-data">Both strongly agreed they felt free to experiment without worrying about breaking anything. "I learned something about how games are put together" scored lowest of the three (Neutral, Agree).</p>
+                        </div>
+                    </div>
+
+                    <div class="callout">
+                        <h3>The tension</h3>
+                        <p class="section-content">The more options we added, the more freedom people felt, but the less the result read as a <em>variation</em> of Pong. Steering the design meant deciding which options teach game design, not just adding more.</p>
+                    </div>
+                </section>
+
+                <!-- ============ REFLECTION ============ -->
+                <section class="case-study-section" id="reflection">
+                    <h2 class="section-label">Reflection</h2>
+                    <p class="section-heading">What I learned</p>
+
+                    <div class="lesson-list">
+                        <div>
+                            <h3>The iteration is the deliverable.</h3>
+                            <p>Early on, some of the team wanted a bigger final product. I argued that the iterative work mattered as much as the end result, and the course grading reflects that. Each prototype type answered a question the others couldn't.</p>
+                        </div>
+                        <div>
+                            <h3>Small commits make good sketches.</h3>
+                            <p>Treating code like sketching, with small changes and fast feedback from Pippin, got us further than planning big features up front.</p>
+                        </div>
+                        <div>
+                            <h3>Give everyone a way in.</h3>
+                            <p>Bringing the coded build back into Figma let the designers keep prototyping in their own tools. I want to create more of those openings for a team.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <a href="index.html" class="back-link">← Back to Projects</a>
+            </article>
+        </main>
+    </div>
+    <script src="video-autoplay.js" defer></script>
+</body>
+</html>
