@@ -16,17 +16,24 @@
         .np-frame img { display: block; width: 100%; }
 
         .scene-block { margin-top: 3.5rem; }
-        .scene-block + .scene-block { padding-top: 3.5rem; border-top: 1px solid var(--border); }
         .scene-kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.35rem; }
-        .scene-block h3 { font-family: 'Crimson Pro', Georgia, serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 0.75rem; }
+        .scene-block h3 { font-family: 'Crimson Pro', Georgia, serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+        .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.25rem; }
 
-        .frame-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.5rem; }
-        .frame-row figure { margin: 0; }
-        .frame-row figcaption { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.4rem; line-height: 1.45; }
+        /* Branching flow */
+        .flow-scene { padding: 1.5rem 0; }
+        .flow-scene + .flow-scene { border-top: 1px dashed var(--border); }
+        .flow-scene .journey-label { margin-bottom: 0.6rem; }
+        .flow-branches { margin: 0.6rem 0 0 1.5rem; padding-left: 1rem; border-left: 1px solid var(--border); display: grid; gap: 0.5rem; }
+        .flow-branches .journey-steps li:first-child { font-weight: 500; }
+        .journey-steps li.flow-away { background-color: #fdecea; color: #9b2c1f; }
 
-        .mechanic { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; margin-top: 2rem; }
-        .mechanic h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
-        .mechanic p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+        /* Blend table */
+        .blend-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.88rem; }
+        .blend-table th { text-align: left; font-weight: 500; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-light); padding: 0 0.75rem 0.6rem 0; }
+        .blend-table td { padding: 0.75rem 0.75rem 0.75rem 0; border-top: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); line-height: 1.5; }
+        .blend-table code { font-size: 0.82rem; background: var(--bg-secondary); padding: 0.1em 0.35em; border-radius: 3px; color: var(--text-primary); white-space: nowrap; }
+        .blend-table td:first-child { color: var(--text-primary); }
 
         .build-log { list-style: none; margin-top: 2rem; border-left: 1px solid var(--border); padding-left: 1.5rem; }
         .build-log li { position: relative; margin-bottom: 1.5rem; }
@@ -42,8 +49,10 @@
         .np-link:hover { background: var(--text-primary); color: var(--bg-primary); }
 
         @media (max-width: 768px) {
-            .frame-row { grid-template-columns: 1fr 1fr; }
-            .mechanic { grid-template-columns: 1fr; gap: 1rem; }
+            .frame-grid { grid-template-columns: 1fr; }
+            .flow-branches { margin-left: 0.5rem; }
+            .blend-table { font-size: 0.8rem; }
+            .blend-table code { white-space: normal; word-break: break-word; }
         }
     </style>
 </head>
@@ -101,11 +110,11 @@
 
                 <nav class="case-study-nav" aria-label="Sections">
                     <a href="#overview">Overview</a>
-                    <a href="#handoff">Handoff</a>
-                    <a href="#flow">Flow</a>
                     <a href="#scenes">Scenes</a>
+                    <a href="#flow">User Flow</a>
+                    <a href="#layers">Layers</a>
+                    <a href="#blending">Blending</a>
                     <a href="#build">Build</a>
-                    <a href="#ending">Ending</a>
                     <a href="#play">Play</a>
                     <a href="#reflection">Reflection</a>
                 </nav>
@@ -113,184 +122,225 @@
                 <!-- ============ OVERVIEW ============ -->
                 <section class="case-study-section" id="overview">
                     <h2 class="section-label">Overview</h2>
-                    <p class="section-heading">Three ordinary mornings. Three moments where you could look away.</p>
-                    <p class="section-content">Neighbourhood Protocol puts you inside the head of a tired student on three ordinary days: at home, at a bus stop, at the supermarket. Each time, something happens to a neighbour, and you decide whether to step in or stay out of it. Every ending is tied to a real news report, and the story closes with real ways to help.</p>
-                    <p class="section-content">Anna wrote, designed and illustrated it. She came to me to turn her Adobe XD frames into a website that plays like a story.</p>
-                </section>
-
-                <!-- ============ HANDOFF ============ -->
-                <section class="case-study-section" id="handoff">
-                    <h2 class="section-label">Handoff</h2>
-                    <p class="section-heading">77 frames, one style guide.</p>
-                    <p class="section-content">Anna's XD file was a full storyboard. Every line of inner monologue sat on its own frame, every choice and both of its endings were drawn, and a small style guide set the rules: black, white and greys, three heading sizes, and one button in a normal and hover state.</p>
-
-                    <figure class="case-study-image case-study-image--full">
-                        <img src="images/neighbourhood-protocol/storyboard.jpg" alt="Grid of all 77 storyboard frames: style guide, home page and three scenes drawn in black-and-white line art" loading="lazy">
-                        <figcaption class="image-caption">The whole XD storyboard: style guide, home page, then scenes 1, 2 and 3.</figcaption>
-                    </figure>
-
-                    <div class="craft-item">
-                        <div class="np-frame"><img src="images/neighbourhood-protocol/style-guide.jpg" alt="Anna's style guide: grey swatches, three header sizes, the WAKE UP button in normal and hover states, and reference illustrations" loading="lazy"></div>
-                        <div>
-                            <h3>Restraint as the rule</h3>
-                            <p class="section-content">Everything is black-and-white line drawing. The only colour in the whole story is red, and it's saved for the federal agents in scene 2. My job was to keep the interface just as quiet: plain type, outlined buttons, and nothing that competes with the drawings.</p>
-                        </div>
-                    </div>
-
-                    <p class="section-content" style="margin-top: 3rem;">Flat frames are fine for a slideshow, but the story needed things to move: a truck pulling up, a character appearing at the window. So Anna also gave me the key scenes as separate layers. Each one is full-size, so they stack in place with no positioning maths.</p>
-                    <figure class="case-study-image case-study-image--full">
-                        <img src="images/neighbourhood-protocol/layers.jpg" alt="Scene 1 split into four layers: the hand-drawn frame, the houses, the character at the window, and the truck" loading="lazy">
-                        <figcaption class="image-caption">Scene 1 as layers: frame, houses, character, truck. The character layer has a white background, so it uses <code>mix-blend-mode: multiply</code> to drop the white and keep the ink.</figcaption>
-                    </figure>
-                </section>
-
-                <!-- ============ FLOW ============ -->
-                <section class="case-study-section" id="flow">
-                    <h2 class="section-label">User Flow</h2>
-                    <p class="section-heading">Every scene follows the same shape.</p>
-                    <p class="section-content">Mapping the frames out showed a pattern I could build once and reuse: a slow build-up of thoughts, a moment of doubt, a choice, and then either an action you have to physically perform or an ending.</p>
-
-                    <div class="diagram">
-                        <div class="journey">
-                            <p class="journey-label">Every scene</p>
-                            <ol class="journey-steps">
-                                <li>Inner monologue</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>Something happens</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>Doubt</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li class="journey-break">Choice</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>Act it out</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>Ending + real report</li>
-                            </ol>
-                        </div>
-                        <div class="journey journey--unified">
-                            <p class="journey-label">Whole story</p>
-                            <ol class="journey-steps">
-                                <li>Home</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>01 The Lookout</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>02 The Witness</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>03 The Groceries</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>What you can do</li>
-                                <li class="journey-arrow" aria-hidden="true">→</li>
-                                <li>Credits · Start over</li>
-                            </ol>
-                        </div>
-                        <p class="image-caption">Whatever you choose, you move on to the next scene. Choices change the ending, not the route.</p>
-                    </div>
-
-                    <div class="mechanic" style="margin-top: 2.5rem;">
-                        <div class="np-frame"><img src="images/neighbourhood-protocol/mobile-gate.jpg" alt="Phone mockup reading Neighbourhood Protocol, To play, please use desktop" loading="lazy"></div>
-                        <div>
-                            <h4>Desktop only, on purpose</h4>
-                            <p>Typing, aiming with a cursor and pressing the spacebar are all part of the story, so on a phone the Start button is hidden and a message asks you to come back on a desktop.</p>
-                        </div>
-                    </div>
+                    <p class="section-heading">Three scenes, three choices about a neighbour.</p>
+                    <p class="section-content">You play a tired student on three ordinary days: at home, at a bus stop and at the supermarket. Each time, something happens to a neighbour, and you choose whether to step in. Each ending is tied to a real news report, and the story ends with ways to help.</p>
+                    <p class="section-content">Anna wrote and illustrated it in Adobe XD. I turned her frames into a website that plays like a story.</p>
                 </section>
 
                 <!-- ============ SCENES ============ -->
                 <section class="case-study-section" id="scenes">
                     <h2 class="section-label">Scenes</h2>
-                    <p class="section-heading">The action you choose is the action you perform.</p>
-                    <p class="section-content">Choosing to help doesn't just play a cutscene. Each scene asks you to do the thing yourself, with an input that matches it: typing a warning, aiming a camera, filling a cart.</p>
+                    <p class="section-heading">Anna's frames.</p>
 
                     <div class="scene-block">
                         <p class="scene-kicker">Scene 01</p>
                         <h3>The Lookout</h3>
-                        <p class="section-content">You're at the window, trying to wake up. An unmarked truck with tinted windows parks outside your neighbour Leo's house, and nobody gets out.</p>
-                        <div class="frame-row">
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s1-window.jpg" alt="The character at the window of a quiet street" loading="lazy"></div><figcaption>A quiet morning.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s1-choice.jpg" alt="The truck parked outside, with buttons Ignore truck and Warn Leo" loading="lazy"></div><figcaption>Ignore the truck, or warn Leo.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s1-warning.jpg" alt="A hand holding a phone with a neighbour group chat and a prompt to type WARNING" loading="lazy"></div><figcaption>To warn him, you type "WARNING" yourself.</figcaption></figure>
+                        <p class="section-content">An unmarked truck parks outside your neighbour Leo's house, and nobody gets out.</p>
+                        <div class="frame-grid">
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s1-window.jpg" alt="The character at the window of a quiet street" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s1-choice.jpg" alt="A truck parked outside, with buttons Ignore truck and Warn Leo" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s1-warning.jpg" alt="A hand holding a phone with a neighbour group chat and a prompt to type WARNING" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s1-good.jpg" alt="Dimmed outcome card: you chose to warn Leo" loading="lazy"></div>
                         </div>
                     </div>
 
                     <div class="scene-block">
                         <p class="scene-kicker">Scene 02</p>
                         <h3>The Witness</h3>
-                        <p class="section-content">Waiting for the bus, you watch two agents, drawn in red, the only colour in the story, take a girl from the bench.</p>
-                        <div class="frame-row">
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s2-calm.jpg" alt="The character waits at a bus stop next to a girl reading" loading="lazy"></div><figcaption>Just waiting for the bus.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s2-choice.jpg" alt="Two agents in red detain the girl, with buttons Flee the scene and Film the scene" loading="lazy"></div><figcaption>Flee, or film from a distance.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s2-film.jpg" alt="Camera viewfinder with REC framing the agents, the rest of the scene darkened" loading="lazy"></div><figcaption>Filming means aiming the viewfinder and clicking to record.</figcaption></figure>
+                        <p class="section-content">At the bus stop, two agents take a girl from the bench. They're drawn in red, the only colour in the story.</p>
+                        <div class="frame-grid">
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s2-calm.jpg" alt="The character waits at a bus stop next to a girl reading" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s2-detain.jpg" alt="Two agents in red hold the girl down while the character looks on" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s2-film.jpg" alt="Camera viewfinder with REC framing the agents, the rest of the scene darkened" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s2-ending.jpg" alt="Dimmed outcome card: you chose to film from a distance" loading="lazy"></div>
                         </div>
                     </div>
 
                     <div class="scene-block">
                         <p class="scene-kicker">Scene 03</p>
                         <h3>The Groceries</h3>
-                        <p class="section-content">The supermarket is nearly empty. Your neighbour Jeanette was taken outside it last week, and her kids, 10 and 12, are on their own. You have a little cash put aside for your transit pass.</p>
-                        <div class="frame-row">
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s3-store.jpg" alt="Hand-drawn supermarket storefront" loading="lazy"></div><figcaption>Fewer people than usual. Too quiet.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s3-choice.jpg" alt="The character in front of full shelves, with buttons to save money or buy extra groceries" loading="lazy"></div><figcaption>Save the money, or bring groceries.</figcaption></figure>
-                            <figure><div class="np-frame"><img src="images/neighbourhood-protocol/s3-cart.jpg" alt="Shelves emptying as a progress bar fills, labelled Press spacebar to fill the cart" loading="lazy"></div><figcaption>Four presses of the spacebar, and the shelves empty into your cart.</figcaption></figure>
+                        <p class="section-content">Your neighbour Jeanette was taken outside this supermarket last week, and her kids are home alone. You have a little cash put aside for your transit pass.</p>
+                        <div class="frame-grid">
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s3-store.jpg" alt="Hand-drawn supermarket storefront" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s3-choice.jpg" alt="The character in front of full shelves, with buttons to save money or buy extra groceries" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s3-cart.jpg" alt="Shelves emptying as a progress bar fills, labelled Press spacebar to fill the cart" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/s3-ending.jpg" alt="Dimmed outcome card: you chose to buy groceries for your neighbours" loading="lazy"></div>
                         </div>
                     </div>
+
+                    <div class="scene-block">
+                        <p class="scene-kicker">After Scene 03</p>
+                        <h3>Closing</h3>
+                        <div class="frame-grid">
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/close-anna.jpg" alt="Closing card: Hi, I'm Anna, explaining why she made the story" loading="lazy"></div>
+                            <div class="np-frame"><img src="images/neighbourhood-protocol/close-rights.jpg" alt="Closing card: Know Your Rights" loading="lazy"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ USER FLOW ============ -->
+                <section class="case-study-section" id="flow">
+                    <h2 class="section-label">User Flow</h2>
+                    <p class="section-heading">What the player goes through.</p>
+                    <p class="section-content">Each scene builds up through clicked lines of thought, then splits. If you help, you have to do it yourself: type, aim or press a key. If you look away, you talk yourself out of it. Either way you see an outcome card and move on to the next scene.</p>
+
+                    <div class="diagram">
+                        <div class="flow-scene">
+                            <p class="journey-label">Start</p>
+                            <ol class="journey-steps">
+                                <li>Home</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Start</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Dark screen: "There goes another morning…"</li>
+                            </ol>
+                        </div>
+
+                        <div class="flow-scene">
+                            <p class="journey-label">01 The Lookout</p>
+                            <ol class="journey-steps">
+                                <li>At the window</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Truck parks outside Leo's</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Frame shakes</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li class="journey-break">Warn Leo / Ignore truck</li>
+                            </ol>
+                            <div class="flow-branches">
+                                <div class="journey--unified"><ol class="journey-steps"><li>Warn Leo</li><li class="journey-arrow" aria-hidden="true">→</li><li>Phone opens</li><li class="journey-arrow" aria-hidden="true">→</li><li>Type "WARNING", send</li><li class="journey-arrow" aria-hidden="true">→</li><li>Leo is safe</li></ol></div>
+                                <div><ol class="journey-steps"><li class="flow-away">Ignore truck</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">"It's probably just the city fixing a pipe."</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">Leo is taken</li></ol></div>
+                            </div>
+                        </div>
+
+                        <div class="flow-scene">
+                            <p class="journey-label">02 The Witness</p>
+                            <ol class="journey-steps">
+                                <li>Waiting for the bus</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Agents grab a girl</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li class="journey-break">Film the scene / Flee the scene</li>
+                            </ol>
+                            <div class="flow-branches">
+                                <div class="journey--unified"><ol class="journey-steps"><li>Film</li><li class="journey-arrow" aria-hidden="true">→</li><li>Viewfinder follows the cursor</li><li class="journey-arrow" aria-hidden="true">→</li><li>Click to record</li><li class="journey-arrow" aria-hidden="true">→</li><li>Your footage is the evidence</li></ol></div>
+                                <div><ol class="journey-steps"><li class="flow-away">Flee</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">"I can't risk it."</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">No record of where she was taken</li></ol></div>
+                            </div>
+                        </div>
+
+                        <div class="flow-scene">
+                            <p class="journey-label">03 The Groceries</p>
+                            <ol class="journey-steps">
+                                <li>A quiet supermarket</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Jeanette's kids are alone</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li class="journey-break">Bring groceries / Save the money</li>
+                            </ol>
+                            <div class="flow-branches">
+                                <div class="journey--unified"><ol class="journey-steps"><li>Bring groceries</li><li class="journey-arrow" aria-hidden="true">→</li><li>Press space ×4 to fill the cart</li><li class="journey-arrow" aria-hidden="true">→</li><li>Leave it on the porch</li><li class="journey-arrow" aria-hidden="true">→</li><li>The family is fed</li></ol></div>
+                                <div><ol class="journey-steps"><li class="flow-away">Save the money</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">"I'm just a student."</li><li class="journey-arrow" aria-hidden="true">→</li><li class="flow-away">The family lives in fear</li></ol></div>
+                            </div>
+                        </div>
+
+                        <div class="flow-scene">
+                            <p class="journey-label">End</p>
+                            <ol class="journey-steps">
+                                <li>Thanks for playing</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Anna's note</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Know your rights · Contact representatives · Rapid response</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Credits</li>
+                                <li class="journey-arrow" aria-hidden="true">→</li>
+                                <li>Start over</li>
+                            </ol>
+                        </div>
+                        <p class="image-caption">Help paths are highlighted, look-away paths are in red. Choices change the outcome card, not the route.</p>
+                    </div>
+                </section>
+
+                <!-- ============ LAYERS ============ -->
+                <section class="case-study-section" id="layers">
+                    <h2 class="section-label">Layers</h2>
+                    <p class="section-heading">From flat frames to moving scenes.</p>
+                    <p class="section-content">The XD frames were flat images. For the truck to drive in or the character to appear at the window, those had to be separate pieces. So Anna exported the key scenes as layers, each at full frame size, so they stack in place without any positioning.</p>
+                    <figure class="case-study-image case-study-image--full">
+                        <img src="images/neighbourhood-protocol/layers.jpg" alt="Scene 1 split into four layers: the hand-drawn frame, the houses, the character at the window, and the truck" loading="lazy">
+                        <figcaption class="image-caption">Scene 1 as four layers: frame, houses, character, truck.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- ============ BLENDING ============ -->
+                <section class="case-study-section" id="blending">
+                    <h2 class="section-label">Blending Modes</h2>
+                    <p class="section-heading">The same idea as Photoshop's layer panel.</p>
+                    <p class="section-content">Some layers came with transparent backgrounds. Others were line art on white, which would cover everything underneath. In Photoshop you'd fix that by setting the layer to Multiply. CSS has the same tool: <code>mix-blend-mode</code>. Multiply darkens by multiplying colours together, so white (1 × anything) disappears and black ink stays.</p>
+
+                    <div class="craft-pair" style="margin-top: 2rem;">
+                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/blend-normal.jpg" alt="With normal blending, the character layer's white background hides the houses" loading="lazy"></div><figcaption class="image-caption">Normal: the character's white background hides the whole street.</figcaption></figure>
+                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/blend-multiply.jpg" alt="With multiply blending, the character sits in the window and the houses show through" loading="lazy"></div><figcaption class="image-caption">Multiply: the white drops out, and the character sits in the window.</figcaption></figure>
+                    </div>
+
+                    <p class="section-content" style="margin-top: 2rem;">Each kind of layer got the setting a Photoshop user would reach for:</p>
+                    <table class="blend-table">
+                        <thead>
+                            <tr><th>Photoshop</th><th>CSS</th><th>Used for</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Multiply</td><td><code>mix-blend-mode: multiply</code></td><td>Line art on white: the character at the window and the camera viewfinder</td></tr>
+                            <tr><td>Normal</td><td><code>mix-blend-mode: normal</code></td><td>Layers already exported with transparency: the agents and the Scene 3 character</td></tr>
+                            <tr><td>Layer opacity 50%</td><td><code>opacity: 0.5</code></td><td>The grey vignette around the camera, so the scene shows through</td></tr>
+                            <tr><td>Brightness adjustment</td><td><code>filter: brightness(0.2)</code></td><td>Dimming the scene behind each outcome card</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="section-content" style="margin-top: 1.5rem;">One layer couldn't use the trick. The truck's body is white, so on Multiply the houses behind it would show straight through as it drove in. It needed a transparent export instead: solid white inside the truck, nothing around it.</p>
                 </section>
 
                 <!-- ============ BUILD ============ -->
                 <section class="case-study-section" id="build">
                     <h2 class="section-label">Build</h2>
-                    <p class="section-heading">A small engine, tuned in 31 commits.</p>
-                    <p class="section-content">It's plain JavaScript with no framework. A small engine moves between screens, each scene has its own controller, and all the dialogue lives in one data file, so script changes never touched the logic. GSAP handles the motion. Most of the work was timing: how long a line stays up, when a choice appears, how a reveal should feel.</p>
+                    <p class="section-heading">How it came together.</p>
+                    <p class="section-content">It's plain JavaScript. A small engine switches screens, each scene has its own controller, and all the dialogue lives in one data file. GSAP handles the motion. Most of the work was timing: how long a line stays up, when a choice appears, how a reveal should feel.</p>
 
                     <ol class="build-log">
                         <li>
                             <span class="date">Mar 14</span>
                             <h4>Scene 1 first pass</h4>
-                            <p>Added the truck arrival. I tried hard cuts between frames, then brought back crossfades because the cuts felt like a slideshow. I replaced a coded phone animation with Anna's drawn phone and a Send button, so the interface stayed in her hand.</p>
+                            <p>Added the truck arrival. I tried hard cuts between frames, then went back to crossfades because the cuts felt like a slideshow. I replaced a coded phone animation with Anna's drawn phone and a Send button.</p>
                         </li>
                         <li>
                             <span class="date">Mar 15–16</span>
-                            <h4>Layers and blend modes</h4>
-                            <p>Moved to click-driven animation with overlay layers, and fixed how the white-background drawings blend. I built scene 2 before all its art arrived, routing it back to the start until the next scene was ready.</p>
+                            <h4>Layers and blending</h4>
+                            <p>Moved to click-driven animation with overlay layers, and sorted out which layers needed multiply. I built Scene 2 before all its art had arrived.</p>
                         </li>
                         <li>
                             <span class="date">Mar 28</span>
-                            <h4>New script, rebuilt Scene 1</h4>
-                            <p>A rewritten script brought a dark opening screen and the typed WARNING. I added the typewriter dialogue, made you type the word before sending, and swapped a CSS shake for a GSAP timeline that builds, peaks and settles.</p>
+                            <h4>Scene 1 rebuilt for a new script</h4>
+                            <p>The new script added a dark opening screen and the typed WARNING. I added typewriter dialogue, made you type the word before you can send it, and swapped a CSS shake for a GSAP timeline.</p>
                         </li>
                         <li>
                             <span class="date">Mar 30</span>
-                            <h4>Scene 2: the camera</h4>
-                            <p>Built the full scene 2 controller: the viewfinder follows your cursor, and the agents appear on cue.</p>
+                            <h4>Scene 2 camera</h4>
+                            <p>Built the viewfinder that follows your cursor, and timed when the agents appear.</p>
                         </li>
                         <li>
                             <span class="date">Apr 12</span>
-                            <h4>Scene 3, credits, mobile</h4>
-                            <p>Added the spacebar cart and the credits sequence, held the camera effect back until the second "film" line, and blocked phones.</p>
+                            <h4>Scene 3, credits, desktop only</h4>
+                            <p>Added the spacebar cart and the credits, held the camera effect back until the second "film" line, and hid the Start button on phones, since every scene needs a keyboard or cursor.</p>
                         </li>
                     </ol>
 
                     <div class="callout">
-                        <h3>Tuning the shake</h3>
-                        <p class="section-content">When the truck just sits there, the frame shakes once. The first version was a CSS keyframe that felt mechanical. The GSAP version builds slowly, peaks, then settles with an elastic ease, like a jolt of unease rather than an earthquake.</p>
+                        <h3>The shake</h3>
+                        <p class="section-content">When the truck just sits there, the frame shakes once. The first version was a CSS keyframe and felt mechanical. The GSAP version starts small, peaks, then settles with an elastic ease, as you can see in the clip at the top of this page.</p>
                     </div>
-                </section>
-
-                <!-- ============ ENDING ============ -->
-                <section class="case-study-section" id="ending">
-                    <h2 class="section-label">Ending</h2>
-                    <p class="section-heading">None of it is fiction.</p>
-                    <p class="section-content">After each choice, the scene dims and an outcome card explains what your choice meant, backed by a real report. The story then ends on what you can actually do: know your rights, contact your representatives, join a rapid-response network.</p>
-                    <div class="craft-pair" style="margin-top: 2rem;">
-                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/s2-ending.jpg" alt="Dimmed outcome card after choosing to film, citing a Reuters investigation" loading="lazy"></div></figure>
-                        <figure class="case-study-image"><div class="np-frame"><img src="images/neighbourhood-protocol/close-anna.jpg" alt="Closing card: Hi, I'm Anna, explaining why she made the story" loading="lazy"></div></figure>
-                    </div>
-                    <p class="image-caption">Left: an outcome card. Right: Anna's closing note.</p>
                 </section>
 
                 <!-- ============ PLAY ============ -->
                 <section class="case-study-section" id="play">
                     <h2 class="section-label">Play</h2>
-                    <p class="section-heading">Try it yourself.</p>
                     <div class="experience-embed">
                         <iframe src="https://haniflearnscoding.github.io/neighbourhood-protocol/" title="Neighbourhood Protocol interactive experience" allowfullscreen loading="lazy"></iframe>
                     </div>
@@ -307,16 +357,16 @@
                     <p class="section-heading">What I learned</p>
                     <div class="lesson-list">
                         <div>
-                            <h3>Ask for layers, not pictures.</h3>
-                            <p>The biggest unlock wasn't code. It was asking Anna for her scenes split into layers. That one request turned a slideshow into something that moves.</p>
+                            <h3>Ask for layers early.</h3>
+                            <p>Getting the scenes as layers changed what the site could do more than any code did. Next time I'd ask for layered exports from the start.</p>
+                        </div>
+                        <div>
+                            <h3>Designers and CSS share a vocabulary.</h3>
+                            <p>Blending modes, opacity and brightness work much the same in Photoshop and in the browser, so a layer setup a designer would make carries almost directly into CSS.</p>
                         </div>
                         <div>
                             <h3>Keep the script out of the code.</h3>
-                            <p>Putting every line in one data file meant the script rewrite cost a scene rebuild, not a rewrite of the engine.</p>
-                        </div>
-                        <div>
-                            <h3>Input carries meaning.</h3>
-                            <p>Typing, aiming and pressing a key are small acts, but they make the player do the helping instead of watching it.</p>
+                            <p>With every line in one data file, the script rewrite meant rebuilding one scene, not the engine.</p>
                         </div>
                     </div>
                 </section>
