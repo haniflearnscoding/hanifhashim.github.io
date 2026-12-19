@@ -4,20 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tactile Accessibility Maps - Hanif Hashim</title>
+    <meta name="description" content="Tactile and audio maps of Concordia's Hall building and metro passage, made with a low-vision student partner. Team project for CART 484, Winter 2026.">
     <link rel="icon" type="image/png" href="favicon-frame-0.png">
     <script src="favicon-animation.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Page-only styles. This page targets WCAG 2.2 AAA contrast for text:
+           darker greys than the site default, regular weight body text,
+           captions left-aligned and upright. */
+        :root {
+            --text-secondary: #404040;  /* 9.8:1 on the #f8f8f8 page background */
+            --text-light: #525252;      /*  7.4:1 on the #f8f8f8 page background */
+        }
+        .tm .site-name { opacity: 1; }
+        .tm .site-name a { color: #525252; }
+        .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #2c2c2c; color: #fff; padding: 0.75rem 1rem; border-radius: 4px; font-size: 1rem; }
+        .skip-link:focus { top: 1rem; }
+
+        .tm .section-content { font-weight: 400; max-width: 70ch; }
+        .tm .section-content + .section-content { margin-top: 1rem; }
+        .tm .image-caption { font-style: normal; text-align: left; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+        .tm .concept-note { font-size: 0.95rem; color: var(--text-secondary); }
+        .tm .case-study-nav a { color: var(--text-secondary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+        .tm .case-study-nav a:hover, .tm .case-study-nav a:focus-visible { color: var(--text-primary); text-decoration-color: currentColor; }
+        .tm main a:not(.skip-link):not(.np-link) { text-decoration: underline; text-underline-offset: 2px; }
+        .tm h3 { font-family: 'Crimson Pro', Georgia, serif; font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin: 2.5rem 0 0.5rem; }
+
+        .tm figure { margin: 0; }
+        .tm dd { margin: 0; }
+        .tm-frame { border-radius: 6px; overflow: hidden; background: #fff; border: 1px solid var(--border); }
+        .tm-frame img { display: block; width: 100%; height: auto; }
+        .tm-grid { display: grid; gap: 1rem; margin-top: 1.75rem; }
+        .tm-grid--2 { grid-template-columns: 1fr 1fr; }
+        .tm-grid--3 { grid-template-columns: repeat(3, 1fr); }
+        .tm-grid figcaption { margin-top: 0.5rem; }
+        .tm figcaption b { font-weight: 500; color: var(--text-primary); }
+
+        .needs { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.75rem; }
+        .needs li { border: 1px solid var(--border); border-radius: 6px; padding: 1.1rem 1.25rem; }
+        .needs h3 { margin: 0 0 0.35rem; font-size: 1.25rem; }
+        .needs p { color: var(--text-secondary); line-height: 1.65; }
+
+        .tm-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.95rem; }
+        .tm-table caption { text-align: left; font-weight: 500; color: var(--text-primary); margin-bottom: 0.75rem; }
+        .tm-table th { text-align: left; font-weight: 500; color: var(--text-primary); padding: 0 1rem 0.6rem 0; border-bottom: 2px solid var(--text-primary); }
+        .tm-table td, .tm-table tbody th { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-secondary); line-height: 1.55; }
+        .tm-table tbody th { color: var(--text-primary); font-weight: 500; border-bottom-width: 1px; }
+
+        .tm-list { margin: 1rem 0 0 1.25rem; color: var(--text-secondary); line-height: 1.75; max-width: 70ch; }
+        .tm-list li + li { margin-top: 0.35rem; }
+
+        .credit-list { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 0.75rem; max-width: 70ch; }
+        .credit-list li { color: var(--text-secondary); line-height: 1.6; }
+        .credit-list b { color: var(--text-primary); font-weight: 500; }
+
+        @media (max-width: 768px) {
+            .tm-grid--2, .tm-grid--3, .needs { grid-template-columns: 1fr; }
+            .tm-grid--3 figure { max-width: 360px; }
+            .tm-table thead { display: none; }
+            .tm-table caption { display: block; width: 100%; }
+            .tm-table, .tm-table tbody, .tm-table tr, .tm-table td, .tm-table tbody th { display: block; }
+            .tm-table tr { border-bottom: 1px solid var(--border); padding: 0.75rem 0; }
+            .tm-table td, .tm-table tbody th { border: 0; padding: 0.2rem 0; }
+            .tm-table td::before { content: attr(data-label) ": "; font-weight: 500; color: var(--text-primary); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
 </head>
-<body>
+<body class="tm">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-wrapper">
         <aside class="sidebar">
             <div class="sidebar-content">
-                <h1 class="site-name"><a href="index.html">Hanif Hashim</a></h1>
+                <p class="site-name"><a href="index.html">Hanif Hashim</a></p>
 
-                <nav class="main-nav">
+                <nav class="main-nav" aria-label="Site">
                     <a href="index.html" class="nav-link">Work</a>
                     <a href="fun.html" class="nav-link">Fun</a>
                     <a href="about.html" class="nav-link">About</a>
@@ -26,107 +92,254 @@
             </div>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content" id="main" tabindex="-1">
             <article class="case-study">
                 <div class="case-study-hero">
-                    <img src="images/tactile-maps-hero.png" alt="Tactile accessibility map of Concordia SGW campus">
+                    <img src="images/tactile-maps/hero-acrylic.jpg" alt="Close-up of the laser-engraved acrylic map. Raised outlines show the Hall building's auditorium seating, and a dotted texture fills the open atrium." width="1120" height="640">
                 </div>
 
                 <div class="case-study-header">
+                    <p class="breadcrumb"><a href="index.html">Work</a> / Tactile Accessibility Maps</p>
                     <div class="case-study-title">
+                        <span class="status-badge">Accessibility · UX Design · 2026</span>
                         <h1>Tactile Accessibility Maps</h1>
-                        <p class="case-study-tagline">A custom print pipeline mapping accessible routes through Concordia's SGW campus</p>
+                        <p class="case-study-tagline">Touch and audio maps of Concordia's Hall building and metro passage, made with a low-vision student partner.</p>
+                        <p class="concept-note">A team project with Catherine Zaloshnja and Suchetha Thyamagundlam, in partnership with Concordia's Access Centre for Students with Disabilities (ACSD).</p>
                     </div>
-                    <div class="case-study-meta">
+
+                    <dl class="case-study-meta">
                         <div class="meta-item">
-                            <span class="meta-label">Role</span>
-                            <span class="meta-value">Designer & Developer</span>
-                        </div>
-                        <div class="meta-item">
-                            <span class="meta-label">Year</span>
-                            <span class="meta-value">2026</span>
+                            <dt class="meta-label">My role</dt>
+                            <dd class="meta-value">3D web prototype, map data and outreach to university departments</dd>
                         </div>
                         <div class="meta-item">
-                            <span class="meta-label">Technologies</span>
-                            <span class="meta-value">JavaScript, Three.js, GeoJSON, SVG, STL</span>
+                            <dt class="meta-label">Team</dt>
+                            <dd class="meta-value">Catherine Zaloshnja, Suchetha Thyamagundlam</dd>
                         </div>
                         <div class="meta-item">
-                            <span class="meta-label">Course</span>
-                            <span class="meta-value">CART484 — Concordia University</span>
+                            <dt class="meta-label">Course</dt>
+                            <dd class="meta-value">CART 484 UX Design, Concordia · Jan – Apr 2026</dd>
                         </div>
+                        <div class="meta-item">
+                            <dt class="meta-label">Tools</dt>
+                            <dd class="meta-value">Laser cutter, embroidery, ProBlind, Tactonom, JavaScript, Three.js</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <nav class="case-study-nav" aria-label="On this page">
+                    <a href="#overview">Overview</a>
+                    <a href="#needs">Needs</a>
+                    <a href="#research">Site research</a>
+                    <a href="#map">The map</a>
+                    <a href="#materials">Materials</a>
+                    <a href="#audio">Audio</a>
+                    <a href="#web">3D prototype</a>
+                    <a href="#university">University</a>
+                    <a href="#reflection">Reflection</a>
+                </nav>
+
+                <!-- ============ OVERVIEW ============ -->
+                <section class="case-study-section" id="overview" aria-labelledby="overview-h">
+                    <h2 class="section-label" id="overview-h">Overview</h2>
+                    <p class="section-heading">A campus map you read with your hands.</p>
+                    <p class="section-content">Concordia's ACSD connected our class with blind and low-vision students who wanted better ways to get around campus. Our team worked with one of them, a low-vision student who spends most of his time in the Hall building. We mapped the route he uses every day: from the metro, through the underground passage, into Hall.</p>
+                    <p class="section-content">We made the same map in four materials, tested each one with him, and changed the next version based on what he said. The maps also work with a Tactonom, a tablet that reads out a description of whatever part of the map you touch.</p>
+                    <ul class="credit-list" aria-label="Who did what">
+                        <li><b>Catherine Zaloshnja:</b> the vector map, the wood and acrylic prototypes, the passage scans and the audio map.</li>
+                        <li><b>Suchetha Thyamagundlam:</b> the embroidered fabric maps and texture tests.</li>
+                        <li><b>Me:</b> the 3D web prototype of the campus, getting official map files from University Communications and Facilities, and our progress updates to partners.</li>
+                    </ul>
+                </section>
+
+                <!-- ============ NEEDS ============ -->
+                <section class="case-study-section" id="needs" aria-labelledby="needs-h">
+                    <h2 class="section-label" id="needs-h">Needs</h2>
+                    <p class="section-heading">What our student partner asked for.</p>
+                    <ul class="needs">
+                        <li>
+                            <h3>Navigating Hall</h3>
+                            <p>A route from the metro passage, through the atrium, to the escalators, with as few temporary obstacles as possible.</p>
+                        </li>
+                        <li>
+                            <h3>Moving between buildings</h3>
+                            <p>He mostly stays in Hall and wanted to learn about the other Concordia buildings.</p>
+                        </li>
+                        <li>
+                            <h3>Independence</h3>
+                            <p>As much detail as possible, like rooms and features, so he can explore on his own. Something portable.</p>
+                        </li>
+                        <li>
+                            <h3>Clarity</h3>
+                            <p>He doesn't read braille and isn't used to tactile graphics, so the textures had to do the work.</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ============ SITE RESEARCH ============ -->
+                <section class="case-study-section" id="research" aria-labelledby="research-h">
+                    <h2 class="section-label" id="research-h">Site research</h2>
+                    <p class="section-heading">Scanning the passage.</p>
+                    <p class="section-content">Catherine walked the passage with a 3D scanning app to record its turns, doors and pillars: the things you'd bump into.</p>
+                    <div class="tm-grid tm-grid--3">
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/scan-sortie.jpg" alt="3D scan of the passage: a pillar in the middle of a doorway, with an exit sign above" loading="lazy" width="780" height="1300"></div>
+                            <figcaption class="image-caption">A pillar splits the doorway.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/scan-passage-curve.jpg" alt="3D scan of the long curved passage wall, lined with posters" loading="lazy" width="780" height="1300"></div>
+                            <figcaption class="image-caption">The long curve of the passage.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/scan-lb-sign.jpg" alt="3D scan of the passage entrance, with a wall sign pointing to the LB building, the Concordia passage and the Hall building" loading="lazy" width="780" height="1300"></div>
+                            <figcaption class="image-caption">The entrance, with signs that point to LB and Hall.</figcaption>
+                        </figure>
                     </div>
-                </div>
+                </section>
 
-                <div class="case-study-section">
-                    <h2 class="section-label">Concept</h2>
-                    <p class="section-content-large">Tactile Accessibility Maps is a synthesis project that builds a browser-based pipeline for generating tactile campus maps—combining graphic design, web development, and 3D printing into a single workflow. Inspired by a real WSP accessibility study of Concordia's SGW campus, the project asks: what does it mean to make a map not just readable, but physically feelable?</p>
-                </div>
-
-                <div class="case-study-section">
-                    <h2 class="section-label">Context</h2>
-                    <p class="section-content">The project began with a WSP report on mobility and universal accessibility through the Concordia passage connecting Pavillons LB and H—two buildings joined by an underground metro-level corridor. The report identified two route types: an active path for able-bodied users and a reduced-mobility path for universal accessibility. These routes had never been visualized in three dimensions or prepared for tactile output.</p>
-                    <p class="section-content">Rather than working in a conventional design tool, I built the entire pipeline from scratch in JavaScript—from raw OpenStreetMap data to an interactive 3D preview to a print-ready STL file for CNC embossing.</p>
-                </div>
-
-                <div class="case-study-image case-study-image--full">
-                    <img src="images/tactile-maps-spread.png" alt="Two color variants of the SGW campus tactile map">
-                    <p class="image-caption">Two color variants of the SGW campus tactile map, printed on dark stock. Left: full color build. Right: route-emphasis variant.</p>
-                </div>
-
-                <div class="case-study-section">
-                    <h2 class="section-label">Pipeline</h2>
-                    <p class="section-content">The system runs as a 6-stage browser pipeline. Stage 1 loads OpenStreetMap GeoJSON of the SGW campus. Stage 2 filters features into typed layers—buildings, pedestrian paths, entrances, and accessibility routes. Stage 3 applies Douglas-Peucker simplification to reduce vertex count while preserving tactile legibility. Stage 4 attaches tactile specifications per the ProBlind Standard v4: stroke widths, dash patterns, and relief heights measured in millimetres. Stage 5 renders a 2D SVG at A4 scale for print review. Stage 6 exports a watertight binary STL where every feature is extruded to a physical height—buildings at 2mm, paths at 1mm, and the WSP routes at 1.5mm so they're haptically distinct.</p>
-                    <p class="section-content">The WSP accessibility routes were manually traced from the floor plan PDF and encoded as GeoJSON LineStrings—the active route rendered in pure red, the accessible route in pure green, using unlit materials so the colors survive Photoshop's Black & White channel separation cleanly.</p>
-                </div>
-
-                <div class="case-study-section">
-                    <h2 class="section-label">Key Features</h2>
-                    <div class="features-grid">
-                        <div class="feature">
-                            <h3>WSP Route Overlay</h3>
-                            <p>Real accessibility routes from a Concordia commission study are threaded through the pipeline as a distinct layer, rendered wider and taller than standard paths for haptic distinction</p>
-                        </div>
-                        <div class="feature">
-                            <h3>3D Print Ready</h3>
-                            <p>Every output is a watertight binary STL with tactile heights following ProBlind Standard v4—buildings, paths, and routes each at distinct physical relief levels</p>
-                        </div>
-                        <div class="feature">
-                            <h3>Grayscale Separation</h3>
-                            <p>Routes use unlit materials with fully saturated hues so Photoshop's Black & White adjustment cleanly separates active and accessible routes into distinct tonal values</p>
-                        </div>
-                        <div class="feature">
-                            <h3>Interactive 3D Preview</h3>
-                            <p>A Three.js viewer with orbit controls, preset camera angles, ghost-mode building opacity, and high-res PNG export at up to A3 300dpi resolution</p>
-                        </div>
+                <!-- ============ THE MAP ============ -->
+                <section class="case-study-section" id="map" aria-labelledby="map-h">
+                    <h2 class="section-label" id="map-h">The map</h2>
+                    <p class="section-heading">From outline to detail.</p>
+                    <p class="section-content">The only floor plan on site is an evacuation sign behind glass. Catherine redrew it as a clean vector map. The first version was a simple outline of the passage and part of Hall. Our partner asked for two things: as much detail as possible, and a bigger metro and passage. The second version adds the auditorium, stairs, escalators and pillars, each with its own texture, plus a dotted line for the path through the atrium.</p>
+                    <div class="tm-grid tm-grid--3" style="align-items: start;">
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/source-sign.jpg" alt="Photo of the Hall building's evacuation floor plan on the wall, with a red dashed exit route and a You are here marker" loading="lazy" width="912" height="916"></div>
+                            <figcaption class="image-caption">Source: the evacuation plan on the wall. Useful if you can see it.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/map-initial.jpg" alt="First version of the Passage to Hall map: a simple outline of a few rooms and the passage" loading="lazy" width="1400" height="990"></div>
+                            <figcaption class="image-caption">Version 1: outline only.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/map-detailed.jpg" alt="Second version of the Passage to Hall map: the full Hall floor with the auditorium, textured areas, escalators and a dotted path through the passage" loading="lazy" width="1400" height="986"></div>
+                            <figcaption class="image-caption">Version 2: more detail and a bigger passage.</figcaption>
+                        </figure>
                     </div>
-                </div>
+                    <p class="section-content" style="margin-top: 1.5rem;">Every version shares the same frame: a title in print and braille, a QR code that opens the audio version, and four round markers in the corners to line the sheet up on the Tactonom.</p>
+                </section>
 
-                <div class="case-study-image">
-                    <img src="images/tactile-maps-spec.png" alt="Color to grayscale treatment of the campus map">
-                    <p class="image-caption">Color-to-grayscale treatment showing how accessibility route colors separate across print modes. Top: dark ground / grayscale. Bottom: navy ground / full color.</p>
-                </div>
+                <!-- ============ MATERIALS ============ -->
+                <section class="case-study-section" id="materials" aria-labelledby="materials-h">
+                    <h2 class="section-label" id="materials-h">Materials</h2>
+                    <p class="section-heading">Four materials, tested in order.</p>
+                    <p class="section-content">Each material was tested by touch with our partner. A second blind tester tried the wood version too.</p>
 
-                <div class="case-study-section">
-                    <h2 class="section-label">Technical Stack</h2>
-                    <div class="tech-stack">
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">Three.js</span>
-                        <span class="tech-tag">GeoJSON / OSM</span>
-                        <span class="tech-tag">SVG</span>
-                        <span class="tech-tag">Binary STL</span>
-                        <span class="tech-tag">Turf.js</span>
-                        <span class="tech-tag">Photoshop</span>
-                        <span class="tech-tag">ProBlind Standard v4</span>
+                    <div class="tm-grid tm-grid--2" style="align-items: start;">
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/fabric-v1.jpg" alt="Embroidered map on white cloth: coloured stitched outlines for rooms and the passage, with filled areas in different stitches" loading="lazy" width="1000" height="1333"></div>
+                            <figcaption class="image-caption"><b>1. Embroidered fabric</b> (Suchetha). A first test of which stitches can be told apart.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/wood.jpg" alt="The first map laser-engraved into plywood. The thin engraved lines are hard to see against the wood grain." loading="lazy" width="1400" height="990"></div>
+                            <figcaption class="image-caption"><b>2. Laser-engraved wood</b> (Catherine). Even by sight, the lines get lost in the grain.</figcaption>
+                            <div class="tm-frame" style="margin-top: 1rem;"><img src="images/tactile-maps/acrylic.jpg" alt="The detailed map engraved into white acrylic, with braille and print titles in the corner" loading="lazy" width="1400" height="989"></div>
+                            <figcaption class="image-caption"><b>3. Laser-engraved acrylic</b> (Catherine). The detailed map, shown close up at the top of this page.</figcaption>
+                        </figure>
                     </div>
-                </div>
+                    <figure class="case-study-image" style="margin: 1rem 0 0;">
+                        <div class="tm-frame"><img src="images/tactile-maps/fabric-v2-frame.jpg" alt="The detailed map embroidered on thicker cloth, held in a laser-cut wood frame. Coloured outlines mark the auditorium, rooms and passage." loading="lazy" width="1400" height="993"></div>
+                        <figcaption class="image-caption"><b>4. Fabric in a wood frame</b> (Suchetha). The detailed map in stiffer cloth, which attaches to and detaches from the frame.</figcaption>
+                    </figure>
 
-                <div class="case-study-section">
-                    <h2 class="section-label">Impact & Reflection</h2>
-                    <p class="section-content">The project forced a question that graphic design rarely asks: what does a map feel like? Tactile cartography has a long history in accessibility design, but it's rarely approached as a creative medium. By building the pipeline rather than using existing tools, every design decision—stroke width, relief height, dash interval—became a deliberate choice with physical consequences.</p>
-                    <p class="section-content">The WSP routes added a layer I hadn't anticipated: the gap between an accessible path on paper and the actual experience of navigating it. The green route on the map is longer, less direct, and more complex than the red one. That asymmetry is the real subject of the work.</p>
-                </div>
+                    <table class="tm-table">
+                        <caption>What testers said about each material, and what we changed next</caption>
+                        <thead>
+                            <tr><th scope="col">Material</th><th scope="col">Feedback</th><th scope="col">What we changed</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Embroidered fabric</th>
+                                <td data-label="Feedback">He could tell the textures apart easily. The cloth was too thin to hold and use, and it wrinkled.</td>
+                                <td data-label="Changed">Try a stiffer material.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Wood</th>
+                                <td data-label="Feedback">"Immediately no." Too rough, with sharp edges, and textures too faint to tell apart. The second tester found walls, stairs and furniture, but some textures felt too alike.</td>
+                                <td data-label="Changed">Try a smoother surface and deeper lines.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Acrylic</th>
+                                <td data-label="Feedback">Smoother, but in our own tests the textures were even harder to tell apart than on wood.</td>
+                                <td data-label="Changed">Combine it with fabric to mark different areas.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Fabric in a frame</th>
+                                <td data-label="Feedback">Built from the earlier feedback: thicker cloth with the clear stitched textures, attached to a rigid frame.</td>
+                                <td data-label="Changed">Shown at the final show-and-tell.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
 
-                <a href="index.html" class="back-link">← Back to Projects</a>
+                <!-- ============ AUDIO ============ -->
+                <section class="case-study-section" id="audio" aria-labelledby="audio-h">
+                    <h2 class="section-label" id="audio-h">Audio</h2>
+                    <p class="section-heading">The map also talks.</p>
+                    <p class="section-content">Our partner doesn't read braille, so text on the map can't carry the details. Catherine set up the map on ProBlind, where each area is a touch zone with a title and a description. On a Tactonom, touching an area reads it out loud.</p>
+                    <figure class="case-study-image" style="margin-top: 1.75rem;">
+                        <div class="tm-frame"><img src="images/tactile-maps/problind.jpg" alt="The ProBlind editor showing the Passage to Hall map with coloured touch zones over rooms and the passage, set to play the title and description" loading="lazy" width="1280" height="720"></div>
+                        <figcaption class="image-caption">The audio map in ProBlind. Each coloured area is a touch zone.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- ============ 3D WEB PROTOTYPE ============ -->
+                <section class="case-study-section" id="web" aria-labelledby="web-h">
+                    <h2 class="section-label" id="web-h">3D prototype</h2>
+                    <p class="section-heading">Zooming out to the whole campus.</p>
+                    <p class="section-content">The Hall map answers one need. Our partner also wanted to learn about the other buildings, so I built a browser tool that turns OpenStreetMap data into a campus map ready for touch. It cuts out detail that would be confusing to feel, gives walls and paths separate line weights and heights, and exports a file for 3D printing.</p>
+                    <div class="tm-grid tm-grid--2">
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/web-linework.jpg" alt="Flat line drawing of the downtown street grid around Concordia, with buildings outlined in black and paths dashed in blue" loading="lazy" width="1400" height="990"></div>
+                            <figcaption class="image-caption">The raw street data, before cleanup.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="tm-frame"><img src="images/tactile-maps/web-3d.jpg" alt="3D view of the campus: Concordia buildings as raised coloured blocks on a dark background, with streets as thin lines" loading="lazy" width="1400" height="972"></div>
+                            <figcaption class="image-caption">The 3D preview, with Concordia's buildings raised.</figcaption>
+                        </figure>
+                    </div>
+                    <figure class="case-study-image" style="margin-top: 1rem;">
+                        <div class="tm-frame"><img src="images/tactile-maps/web-split.jpg" alt="Two layout tests of the campus map, each with one half highlighted in colour and the other half dimmed" loading="lazy" width="1400" height="906"></div>
+                        <figcaption class="image-caption">Layout tests for the campus print.</figcaption>
+                    </figure>
+                    <p class="section-content" style="margin-top: 2rem;">Feedback from class critique:</p>
+                    <ul class="tm-list">
+                        <li>Building height data could become real depth on the print, so you can feel how buildings relate.</li>
+                        <li>The hardest part is choosing what to leave out.</li>
+                        <li>The large empty area outside the campus boundary feels unfinished.</li>
+                        <li>Green spaces could get their own texture.</li>
+                        <li>Streets and sidewalks need to feel different.</li>
+                    </ul>
+                </section>
+
+                <!-- ============ UNIVERSITY ============ -->
+                <section class="case-study-section" id="university" aria-labelledby="university-h">
+                    <h2 class="section-label" id="university-h">University</h2>
+                    <p class="section-heading">Getting the real floor plans.</p>
+                    <p class="section-content">Accurate maps need accurate sources. I reached out to University Communications, where I'd interned before. Their team was already planning to update Concordia's campus maps, so the timing worked. After an in-person meeting they shared the official campus map file, and Facilities Management sent us the Hall building floor plans.</p>
+                    <p class="section-content">Their designers raised questions that any tactile map has to answer:</p>
+                    <ul class="tm-list">
+                        <li>How do you name streets and buildings without print labels?</li>
+                        <li>North-up or facing direction? Wayfinding maps usually turn to match the way you're facing.</li>
+                        <li>Which small streets and lanes are worth including?</li>
+                    </ul>
+                </section>
+
+                <!-- ============ REFLECTION ============ -->
+                <section class="case-study-section" id="reflection" aria-labelledby="reflection-h">
+                    <h2 class="section-label" id="reflection-h">Reflection</h2>
+                    <p class="section-heading">What I learned.</p>
+                    <h3>Every blind and low-vision person has different needs</h3>
+                    <p class="section-content">Many tactile map guidelines assume the reader knows braille. Our partner doesn't, which ruled out text labels and pushed us toward textures and audio. Designing for one real person was more useful than designing for an average user.</p>
+                    <h3>Detail and clarity pull against each other</h3>
+                    <p class="section-content">He asked for as much detail as possible, but every extra texture is one more thing to tell apart. Balancing a detailed map against a readable one was the hardest design problem in the project.</p>
+                    <h3>Material is part of the design</h3>
+                    <p class="section-content">The same map felt completely different in wood, acrylic and cloth. We only found that out by making it and putting it in his hands.</p>
+                    <h3>Spaces change</h3>
+                    <p class="section-content">Hall is crowded, and events bring temporary obstacles. A fixed map can't show that, which is why the audio layer, which is easy to update, matters.</p>
+                </section>
+
+                <a href="index.html" class="back-link">← Back to projects</a>
             </article>
         </main>
     </div>
