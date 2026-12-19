@@ -60,6 +60,8 @@
 
         .tm-device { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: center; margin-top: 1.5rem; }
         .tm-device .tm-frame { background: #000; }
+        .tm-device--video { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); align-items: start; }
+        .tm-video video { display: block; width: 100%; height: auto; background: #fff; }
         .credit-list { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 0.75rem; max-width: 70ch; }
         .credit-list li { color: var(--text-secondary); line-height: 1.6; }
         .credit-list b { color: var(--text-primary); font-weight: 500; }
@@ -186,8 +188,8 @@
                     <p class="section-heading">The device we designed for.</p>
                     <div class="tm-device">
                         <figure>
-                            <div class="tm-frame"><img src="images/tactile-maps/tactonom-reader.jpg" alt="The Tactonom Reader: a flat white plate with a row of buttons along the front edge and a camera on a tall arm at the back, looking down at a tactile graphic on the plate" loading="lazy" width="1192" height="961"></div>
-                            <figcaption class="image-caption">The Tactonom Reader. Photo: Inventivio.</figcaption>
+                            <div class="tm-frame"><img src="images/tactile-maps/tactonom-reader.jpg" alt="The Tactonom Reader Flex: a flat white plate with a row of buttons along the front edge and a camera on a tall arm at the back, looking down at a tactile graphic on the plate" loading="lazy" width="1192" height="961"></div>
+                            <figcaption class="image-caption">The Tactonom Reader Flex, the foldable version of the standard Reader we used. Both work the same way. Photo: Inventivio.</figcaption>
                         </figure>
                         <div>
                             <p class="section-content">The Tactonom Reader, made by Inventivio, turns a raised-line graphic into one that talks. You clip a tactile sheet onto its flat plate, and a camera on an arm above watches your hands.</p>
@@ -215,7 +217,7 @@
                         <figcaption class="image-caption">Our first map on the ProBlind template. The black title becomes braille. The blue parts (the QR code, the print title and the corner markers) are printed in colour so they stay flat; a swollen QR code can't be read.</figcaption>
                     </figure>
                     <p class="section-content">The template explains a lot about the prototypes. It's why the same frame appears on the wood, acrylic and fabric. And because our sheet was A3, it explains one piece of feedback: the standard size was too big for our partner to carry around.</p>
-                    <p class="section-content" style="font-size: 0.9rem;">Sources: <a href="https://www.problind.org/wp-content/uploads/2022/08/Quick-guide-creating-a-tactile-graphic.pdf">ProBlind quick guide: creating a tactile graphic (PDF)</a>; <a href="https://downloads.sensotec.be/Manuals/Tactonom_Tactonom-Reader_manual-FR.pdf">Tactonom Reader Flex user manual, in French (PDF)</a>.</p>
+                    <p class="section-content" style="font-size: 0.9rem;">Sources: <a href="https://www.problind.org/wp-content/uploads/2022/08/Quick-guide-creating-a-tactile-graphic.pdf">ProBlind quick guide: creating a tactile graphic (PDF)</a>; <a href="https://downloads.sensotec.be/Manuals/Tactonom_Tactonom-Reader_manual-FR.pdf">Tactonom Reader Flex user manual, in French (PDF)</a>. The Flex is the foldable version of the Reader and works the same way.</p>
                 </section>
 
                 <!-- ============ SITE RESEARCH ============ -->
@@ -343,6 +345,17 @@
                         <div class="tm-frame"><img src="images/tactile-maps/web-split.jpg" alt="Two layout tests of the campus map, each with one half highlighted in colour and the other half dimmed" loading="lazy" width="1400" height="906"></div>
                         <figcaption class="image-caption">Layout tests for the campus print.</figcaption>
                     </figure>
+                    <h3>The print</h3>
+                    <div class="tm-device tm-device--video">
+                        <figure>
+                            <div class="tm-frame tm-video"><video id="print-video" src="images/tactile-maps/thumb.mp4" poster="images/tactile-maps/print-poster.jpg" muted loop playsinline controls preload="metadata" aria-describedby="print-video-desc" width="480" height="854"></video></div>
+                            <figcaption class="image-caption" id="print-video-desc">The 3D print in hand, tilted under the light: streets are raised ridges, and Concordia's buildings stand up as blocks in the middle. 14 seconds, no sound.</figcaption>
+                        </figure>
+                        <div>
+                            <p class="section-content">I exported the campus model and printed it at Concordia's Digital Fabrication shop. Catherine put me in touch with the shop when she booked the laser cutter, because I needed help turning a web-based model into a printable file.</p>
+                            <p class="section-content">The print is the first version you can feel at the scale of the whole campus. Our partner was interested in it because he wants to learn more about the other Concordia buildings, not just Hall. I shared photos with University Communications and their designers, and their questions are in the next section.</p>
+                        </div>
+                    </div>
                     <p class="section-content" style="margin-top: 2rem;">Feedback from class critique:</p>
                     <ul class="tm-list">
                         <li>Building height data could become real depth on the print, so you can feel how buildings relate.</li>
@@ -390,5 +403,17 @@
             </article>
         </main>
     </div>
+    <script>
+        // Start the print video only for people who haven't asked for reduced motion.
+        // It always has visible controls so it can be paused (WCAG 2.2.2).
+        (function () {
+            var v = document.getElementById('print-video');
+            if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); io.disconnect(); } });
+            }, { threshold: 0.4 });
+            io.observe(v);
+        })();
+    </script>
 </body>
 </html>
